@@ -547,11 +547,11 @@ function makeKetchup(r){
   for(let i=0;i<8;i++){const a=rnd(0,6.28),d=r*rnd(1.05,1.75),s=rnd(.035,.13),dm=new THREE.Mesh(dropGeo,ketchMat);dm.position.set(Math.cos(a)*d,0,Math.sin(a)*d);dm.scale.set(s,s*.55,s*rnd(1,1.7));dm.rotation.y=-a;g.add(dm);}
   return g;
 }
-const slickMat=inject(std(0xd9a61c,.04,0,{transparent:true,opacity:.42,envMapIntensity:2.2,depthWrite:false}),'slick',{
-  color:`vec3 w=vec3(vWP.x,vWP.z,0.);float f=fbm(w*1.6)+normalize(vViewPosition).z*.6;vec3 ir=.5+.5*cos(6.283*(f*1.7+vec3(0.,.33,.67)));
-  diffuseColor.rgb=mix(diffuseColor.rgb,ir,.32)*(.8+.4*smoothstep(1.,.2,length(vOP.xz)));`,
-  normal:`float h=fbm(vec3(vWP.x,vWP.z,3.)*2.5);normal=bumpIt(-vViewPosition,normal,h,.02);`});
-const chevMat=new THREE.MeshBasicMaterial({color:0xfff2a8,transparent:true,opacity:.85,depthWrite:false,fog:true});
+const slickMat=inject(std(0xe09a12,.05,0,{transparent:true,opacity:.96,envMapIntensity:2.6,depthWrite:false}),'slick',{
+  color:`vec3 w=vec3(vWP.x,vWP.z,0.);float r=length(vOP.xz),f=fbm(w*2.2);vec3 c=mix(vec3(.70,.38,.03),vec3(.40,.17,.01),smoothstep(.2,1.,r));
+  c=mix(c,vec3(.9,.62,.14),smoothstep(.45,.8,f)*.45);diffuseColor.rgb=c;`,
+  normal:`float h=fbm(vec3(vWP.x,vWP.z,3.)*2.5);normal=bumpIt(-vViewPosition,normal,h,.03);`});
+const chevMat=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.95,depthWrite:false,fog:true});
 const chevGeo=(()=>{const s=new THREE.Shape();s.moveTo(-.34,0);s.lineTo(0,-.3);s.lineTo(.34,0);s.lineTo(.34,.14);s.lineTo(0,-.16);s.lineTo(-.34,.14);s.closePath();const g=new THREE.ShapeGeometry(s);g.rotateX(-Math.PI/2);return g;})();
 const pickleMat=inject(std(0x6f8f2a,.16,0,{envMapIntensity:1.7}),'pickle',{
   color:`float r=length(vOP.xz),a=atan(vOP.z,vOP.x);float skin=max(smoothstep(.43,.47,r),step(abs(vUp),.45));
@@ -792,7 +792,7 @@ function newRun(){
       for(let i=0;i<2;i++)addFry(LANES[free],s-1.5+i*1.5);}
     else if(k<.88){for(const l of [0,1,2,3,4]){if(l===free&&lv<3)continue;const m=new THREE.Mesh(pickleGeo,pickleMat);m.castShadow=true;m.rotation.y=rnd(0,6);const o=addObj('pickle',LANES[l],s,m,.55);m.position.y+=.075;}
       for(let i=0;i<3;i++){const f=addFry(LANES[free===0?1:free-1],s-.6+i*.6);f.mesh.position.y+=.75-Math.abs(i-1)*.25;f.high=true;}}
-    else{const l=pick([0,1,2,3,4]),gp=new THREE.Group(),m=new THREE.Mesh(pick(slickGeo),slickMat);m.scale.set(.75,1,1.8);m.renderOrder=2;gp.add(m);
+    else{const l=pick([0,1,2,3,4]),gp=new THREE.Group(),m=new THREE.Mesh(pick(slickGeo),slickMat);m.scale.set(.95,1,1.55);m.renderOrder=2;gp.add(m);
       for(let i=0;i<3;i++){const c=new THREE.Mesh(chevGeo,chevMat);c.position.set(0,.02,1.1-i*1.1);c.renderOrder=3;gp.add(c);}
       addObj('slick',LANES[l],s,gp,1.1);gp.position.y+=.012;}
   }
@@ -1077,7 +1077,7 @@ function step(dt){
   const tl=tiltOn&&performance.now()-tiltT<400?tiltSteer:0;
   const inp=R.phase==='crash'?0:clamp((keys.right?1:0)-(keys.left?1:0)+tl,-1,1);
   R.steer+=(inp-R.steer)*Math.min(1,dt*9);
-  R.jbuf=Math.max(0,R.jbuf-dt);R.slow=Math.max(0,R.slow-dt/1.1);R.boost=Math.max(0,R.boost-dt/1.3);
+  R.jbuf=Math.max(0,R.jbuf-dt);R.slow=Math.max(0,R.slow-dt/1.1);R.boost=Math.max(0,R.boost-dt/1.7);
   if(G.level>=3&&R.phase!=='in'){R.bagX=R.bagBase+Math.sin(R.t*.9)*Math.min(1.3,.4*(G.level-2));bag.position.x=R.bagX;}
 
   if(R.phase==='run'){
@@ -1086,7 +1086,7 @@ function step(dt){
       else{R.bumpIn-=dt;if(R.bumpIn<=0){R.bumpWarn=.6;R.bumpDir=Math.random()<.5?-1:1;R.bumpIn=rnd(4.5,8)/Math.min(2,.7+G.level*.15);
         const w=$('bumpw');w.className=(R.bumpDir>0?'l':'r')+' on';w.textContent=R.bumpDir>0?'BUMP ▶':'◀ BUMP';tone(880,880,.08,.12,'square');}}
     }
-    const vt=R.vNom*(1-(.5-.11*P.up.grease)*R.slow)*(1+.38*R.boost);R.v+=(vt-R.v)*Math.min(1,dt*(R.v<vt?2.2:5));
+    const vt=R.vNom*(1-(.5-.11*P.up.grease)*R.slow)*(1+.55*R.boost);R.v+=(vt-R.v)*Math.min(1,dt*(R.v<vt?2.2:5));
     R.vx+=(R.steer*6.2-R.vx)*Math.min(1,dt*(R.air?4:11));R.x+=R.vx*dt;
     if(Math.abs(R.x)>HW-.22){R.x=Math.sign(R.x)*(HW-.22);if(Math.abs(R.vx)>1.5){noise(3000,.06,.12,3);puff(R.x,.2,-R.s,3,[1,.95,.8],1.2,1.5);}R.vx*=-.35;}
     R.s+=R.v*dt;
@@ -1109,7 +1109,7 @@ function step(dt){
         tone(700+R.chain.length*45,1100+R.chain.length*45,.08,.12,'triangle');puff(o.x,g+.2,-o.s,4,[1,.85,.3],1.3,2);}}
       else if(o.type==='ketchup'){if(d<o.r&&h<.14&&R.slow<.6){R.slow=1;R.smear=1.25;R.smD=0;R.stain=1;R.shake=Math.max(R.shake,.35);noise(500,.26,.4,1.2);noise(180,.3,.3,.8);
         puff(R.x,g+.1,-R.s,30,[.72,.04,.02],3,3.6);puff(R.x,g+.1,-R.s-.6,12,[.5,.02,.01],1.4,1.8);o.mesh.scale.multiplyScalar(1.06);banner('SPLAT!<small>STICKY · SLOWED DOWN</small>');}}
-      else if(o.type==='slick'){if(d<o.r&&h<.14&&R.boost<.5){R.boost=1;tone(400,1200,.25,.1,'sawtooth');}}
+      else if(o.type==='slick'){if(d<o.r&&h<.14&&R.boost<.5){R.boost=1;R.shake=Math.max(R.shake,.2);tone(400,1200,.25,.1,'sawtooth');noise(2600,.3,.22,1.5);puff(R.x,g+.1,-R.s,26,[1,.72,.12],3.2,3.4);puff(R.x,g+.1,-R.s-.5,14,[1,.9,.5],1.6,2.2);banner('GREASED!<small>SPEED BOOST</small>');}}
       else if(o.type==='pickle'){if(d<o.r&&h<.2)crash(Math.sign(R.x-o.x)||1);}
       else if(o.type==='shaker'){if(d<o.r&&h<1.9){crash(Math.sign(R.x-o.x)||1);o.mesh.rotation.z=.5*Math.sign(o.x-R.x||1);}}
     }
