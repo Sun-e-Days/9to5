@@ -207,6 +207,12 @@ body:not(.touch) #jump{left:auto;right:22px;margin:0;width:84px;height:84px;font
 .grid3.g4 .cd b{font-size:11.5px}
 .cd{border:2px solid transparent;background:rgba(255,248,234,.07);border-radius:16px;padding:10px 4px 9px;display:flex;flex-direction:column;align-items:center;gap:5px;text-align:center;touch-action:manipulation}
 .cd.sel{border-color:var(--yel);background:rgba(255,198,41,.13)}
+.buy.sell{background:rgba(255,248,234,.1);color:#ff9d9d;border:1.5px solid rgba(255,120,120,.55);box-shadow:none;padding-left:12px;padding-right:12px}.buy.sell:disabled{opacity:.35}
+.bs{display:flex;gap:6px;flex:none}.bs .buy{height:42px;min-width:70px;font-size:14px}.buy.sell{min-width:62px;font-size:13px}.gme .buy.sell{box-shadow:none;background:rgba(0,0,0,.45)}
+.grid3:not(.g4) .cd{padding-top:8px;padding-bottom:7px;gap:3px}.grid3:not(.g4) .cd .ic{width:48px;height:48px}.grid3:not(.g4) .cd b{min-height:1.3em}
+.cd.gcd{background:linear-gradient(135deg,#0b0b16 0%,#1a0a12 45%,#7a0f18 100%);box-shadow:0 0 14px rgba(255,198,41,.3);border-color:rgba(255,198,41,.5)}
+.cd.gcd.sel{border-color:var(--yel);background:linear-gradient(135deg,#15152a 0%,#2a1018 45%,#96141f 100%)}
+.cd.gcd .ic{background:rgba(93,255,143,.16);color:#5dff8f}.cd.gcd b{color:#ffd84a;min-height:0}.cd .gsub{font-size:11.5px;font-weight:800;color:#fff}
 .cd .ic{width:62px;height:62px;border-radius:14px;background:rgba(255,198,41,.13);color:var(--yel);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .cd b{font-size:12.5px;line-height:1.15;min-height:2.3em;display:flex;align-items:center}
 .cd span.pr{font-size:12.5px;font-weight:900;color:var(--yel)}.cd span.pr.own{color:#8dff9c}
@@ -941,7 +947,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 let shopTab='sk',shopSel='sk:classic',shopMode='shop',guidePaused=false,peekOpen=false;
 const EFF={grease:['ketchup slows you 39%','ketchup slows you 28%','ketchup slows you 17%'],grip:['bumps shove 25% less','bumps shove 50% less','bumps shove 75% less'],bag:['bag 13% wider','bag 26% wider','bag 39% wider'],magnet:['a weak pull','a medium pull','a strong pull'],spare:['4 lives a shift','5 lives a shift']};
 function shopCards(tab){
-  if(tab==='up')return UPG.map(u=>{const l=P.up[u.id],mx=u.cost.length;return {k:'up:'+u.id,pic:ico(u.id),name:u.name,tag:l<mx?'$'+u.cost[l]:'MAX',own:l>=mx,pips:u.cost.map((_,i)=>i<l)};});
+  if(tab==='up')return UPG.map(u=>{const l=P.up[u.id],mx=u.cost.length;return {k:'up:'+u.id,pic:ico(u.id),name:u.name,tag:l<mx?'$'+u.cost[l]:'MAX',own:l>=mx,pips:u.cost.map((_,i)=>i<l)};}).concat([{k:'gme:1',cls:'gcd',pic:ico('goal3'),name:'GME shares',tag:P.shares>=GME_NEED?'MOON':money(GME_PX),own:P.shares>=GME_NEED,sub:P.shares+' / '+GME_NEED}]);
   if(tab==='tr')return [{k:'tr:base',pic:ico('base'),name:'Starter tricks',tag:'FREE',own:true}].concat(XTR.map(x=>({k:'tr:'+x.id,pic:ico(x.id),name:x.name,tag:P.tricks.includes(x.id)?'OWNED':'$'+x.cost,own:P.tricks.includes(x.id)})));
   if(tab==='sk')return SKINS.map(k=>({k:'sk:'+k.id,pic:skinIco(k.id),name:k.name,tag:P.skin===k.id?'WEARING':P.skins.includes(k.id)?'OWNED':'$'+k.cost,own:P.skins.includes(k.id)}));
   return [];
@@ -949,6 +955,9 @@ function shopCards(tab){
 function shopDetail(k){
   const [kind,id]=k.split(':'),peek=shopMode==='peek';
   const buy=(c,key)=>peek?'<button class="buy own" disabled>AT BREAK</button>':`<button class="buy" data-k="${key||k}" ${G.money<c?'disabled':''}>${G.money<c?'NEED ':'BUY '}$${c}</button>`;
+  if(kind==='gme'){const n=Math.min(GME_NEED-P.shares,Math.floor((G.money+1e-6)/GME_PX)),done=P.shares>=GME_NEED;
+    return {pic:ico('goal3'),t:'GME · '+money(GME_PX),d:done?'You own all '+GME_NEED+'. To the moon.':'Own '+P.shares+' of '+GME_NEED+'. '+(GME_NEED-P.shares)+' more to the moon.',
+      b:done?'<button class="buy own" disabled>OWNED</button>':peek?'<button class="buy own" disabled>AT BREAK</button>':`<div class="bs"><button class="buy" data-k="gme" ${n<1?'disabled':''}>BUY ${Math.max(1,n)}</button><button class="buy sell" data-k="sell" ${P.shares<1?'disabled':''}>SELL 1</button></div>`};}
   if(kind==='up'){const u=UPG.find(u=>u.id===id),l=P.up[id],mx=u.cost.length;return {pic:ico(id),t:u.name+(l?' · level '+l:''),d:l<mx?u.desc+'. Next level: '+EFF[id][l]+'.':u.desc+'. Fully upgraded.',b:l<mx?buy(u.cost[l]):'<button class="buy own" disabled>MAX</button>'};}
   if(kind==='tr'){if(id==='base')return {pic:ico('base'),t:'Kickflip, backflip, 360 twist',d:'Press TRICK in the air. The first tips $0.25 and each extra one in a jump pays more.',b:''};
     const x=XTR.find(x=>x.id===id),o=P.tricks.includes(id);return {pic:ico(id),t:x.name,d:x.desc+'. Bought tricks go first in your combo.',b:o?'<button class="buy own" disabled>OWNED</button>':buy(x.cost)};}
@@ -965,7 +974,7 @@ function renderShop(){
   const gn=Math.min(GME_NEED-P.shares,Math.floor((G.money+1e-6)/GME_PX));
   $('shGme').innerHTML=`<div class="gme${P.shares>=GME_NEED?' done':''}"><svg class="gsp" viewBox="0 0 300 100" preserveAspectRatio="none"><defs><linearGradient id="gmf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3dff7a" stop-opacity=".5"/><stop offset="1" stop-color="#3dff7a" stop-opacity="0"/></linearGradient></defs><path d="M0 92L28 84 52 88 80 70 104 76 130 55 152 62 180 38 204 46 232 22 256 28 300 4V100H0Z" fill="url(#gmf)"/><path d="M0 92L28 84 52 88 80 70 104 76 130 55 152 62 180 38 204 46 232 22 256 28 300 4" fill="none" stroke="#5dff8f" stroke-width="2.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg>
     <div class="gtop"><div><em>GME</em><span>GameStop ${money(GME_PX)} <u>▲ TO THE MOON</u></span></div><div class="gown"><b>${P.shares}<i>/${GME_NEED}</i></b><span>shares · ${money(P.shares*GME_PX)}</span></div></div>
-    <div class="gbot"><div class="gbar"><i style="width:${P.shares/GME_NEED*100}%"></i><s>🚀</s></div>${peek||P.shares>=GME_NEED?'':`<button class="buy" data-k="gme" ${gn<1?'disabled':''}>BUY ${Math.max(1,gn)}</button>`}</div></div>`;
+    <div class="gbot"><div class="gbar"><i style="width:${P.shares/GME_NEED*100}%"></i><s>🚀</s></div>${peek||P.shares>=GME_NEED?'':`<button class="buy sell" data-k="sell" ${P.shares<1?'disabled':''}>SELL 1</button><button class="buy" data-k="gme" ${gn<1?'disabled':''}>BUY ${Math.max(1,gn)}</button>`}</div></div>`;
   $('shGoal').innerHTML=g?`<div class="it goal">${ico('goal'+P.goal)}<div><b>${esc(g.name)} · $${g.cost}</b><small>${esc(g.perk)}</small><div class="goalbar"><i style="width:${clamp(G.money/g.cost,0,1)*100}%"></i></div></div>${peek?'':`<button class="buy" data-k="goal" ${G.money<g.cost?'disabled':''}>BUY</button>`}</div>`
     :'';
   for(const b of $('shTabs').children)b.classList.toggle('on',b.dataset.t===shopTab);
@@ -978,7 +987,7 @@ function renderShop(){
   }else{
     const cards=shopCards(shopTab);if(!cards.some(c=>c.k===shopSel))shopSel=(cards.find(c=>!c.own)||cards[0]).k;
     grid.className='grid3'+(shopTab==='sk'?' g4':'');det.style.display='';
-    grid.innerHTML=cards.map(c=>`<button class="cd ${c.k===shopSel?'sel':''}" data-c="${c.k}">${c.pic}<b>${esc(c.name)}</b>${c.pips?`<span class="pips">${c.pips.map(o=>`<i class="${o?'on':''}"></i>`).join('')}</span>`:''}<span class="pr ${c.own?'own':''}">${c.tag}</span></button>`).join('');
+    grid.innerHTML=cards.map(c=>`<button class="cd ${c.cls||''} ${c.k===shopSel?'sel':''}" data-c="${c.k}">${c.pic}<b>${esc(c.name)}</b>${c.sub?`<span class="gsub">${c.sub}</span>`:''}${c.pips?`<span class="pips">${c.pips.map(o=>`<i class="${o?'on':''}"></i>`).join('')}</span>`:''}<span class="pr ${c.own?'own':''}">${c.tag}</span></button>`).join('');
     const d=shopDetail(shopSel);det.innerHTML=`${d.pic}<div><b>${esc(d.t)}</b><small>${esc(d.d)}</small></div>${d.b}`;
   }
   $('next').textContent=peek?'Close':'Next shift';
@@ -992,6 +1001,7 @@ $('shift').addEventListener('click',e=>{
   else if(kind==='tr'){const x=XTR.find(x=>x.id===id);if(x&&!P.tricks.includes(id)&&pay(x.cost))P.tricks.push(id);}
   else if(kind==='sk'){const k=SKINS.find(k=>k.id===id);if(k&&!P.skins.includes(id)&&pay(k.cost)){P.skins.push(id);P.skin=id;applySkin(id);}}
   else if(kind==='wear'){if(P.skins.includes(id)){P.skin=id;applySkin(id);}}
+  else if(kind==='sell'){if(P.shares>0&&P.shares<GME_NEED){P.shares--;G.money=Math.round((G.money+GME_PX)*100)/100;tone(660,330,.12,.12,'triangle');}}
   else if(kind==='gme'){const n=Math.min(GME_NEED-P.shares,Math.floor((G.money+1e-6)/GME_PX));if(n>0&&pay(n*GME_PX)){G.money=Math.max(0,Math.round(G.money*100)/100);P.shares+=n;if(P.shares>=GME_NEED){save();toTheMoon();return;}}}
   else if(kind==='goal'){const g=GOALS[P.goal];if(g&&pay(g.cost))P.goal++;}
   save();renderShop();
