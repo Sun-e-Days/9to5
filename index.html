@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Fry Slide</title>
-<meta name="description" content="Fry Slide: you are a french fry sliding down a tray. Dodge the mess, pull tricks, and land in the bag.">
+<title>9to5</title>
+<meta name="description" content="9to5: you are a french fry on a long shift. Slide down the tray, dodge the mess, pull tricks, land in the bag, and clock out at 5.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <style>
 :root{--red:#e3232e;--yel:#ffc629;--ink:#fff8ea;--dim:rgba(255,248,234,.74);--cb:max(30px,calc(18px + env(safe-area-inset-bottom)))}
@@ -72,7 +72,7 @@ body.playing #tbtns{display:flex}
 @keyframes ban{0%{opacity:0;transform:translate(-50%,18px) scale(.86)}14%{opacity:1;transform:translate(-50%,0) scale(1.04)}22%{transform:translate(-50%,0) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-14px)}}
 </style>
 <div id="hud">
-  <div class="ticket"><small id="ordN">ORDER #1</small><b id="ordC">0 / 14</b><div class="bar"><i id="ordB"></i></div><div class="tix"><span id="cash">$0.00</span><span id="tod">1:00 PM</span></div><div class="tix" id="gmeRow"><span>GME</span><span id="gmeN">0 / 25</span></div></div>
+  <div class="ticket"><small id="ordN">ORDER #1</small><b id="ordC">0 / 14</b><div class="bar"><i id="ordB"></i></div><div class="tix"><span id="cash">$0.00</span><span id="tod">9:00 AM</span></div><div class="tix" id="gmeRow"><span>GME</span><span id="gmeN">0 / 25</span></div></div>
   <div class="lives" id="lives"></div>
   <div class="strk" id="strk"><i>✕</i><i>✕</i><i>✕</i><span>STRIKES</span></div>
   <button id="bGuide">ⓘ SHOP</button>
@@ -114,6 +114,7 @@ body:not(.touch) #jump{left:auto;right:22px;margin:0;width:84px;height:84px;font
 .screen h1{margin:0;font-size:clamp(54px,17vw,128px);font-weight:900;font-style:italic;letter-spacing:-.04em;line-height:.86;color:var(--yel);
   text-shadow:0 5px 0 #b3151e,0 10px 30px rgba(0,0,0,.5)}
 .screen h1 span{display:block;color:var(--ink)}
+.screen h1.t95{font-size:clamp(84px,30vw,190px);letter-spacing:-.05em}.screen h1.t95 span{display:inline;font-size:.5em;letter-spacing:-.02em;margin:0 .06em}
 .tag{margin-top:16px;display:inline-block;background:var(--red);color:#fff;font-weight:900;font-size:clamp(14px,4vw,20px);letter-spacing:.14em;padding:8px 16px;border-radius:6px;transform:rotate(-2deg)}
 .screen p{margin:16px 0 0;font-size:clamp(15px,4vw,18px);line-height:1.4;color:var(--dim);max-width:26em}
 .go{margin-top:24px;min-height:60px;padding:14px 60px;font-size:24px;font-weight:900;font-style:italic;letter-spacing:.02em;color:#2a1a10;border:0;border-radius:999px;
@@ -189,7 +190,7 @@ body:not(.touch) #jump{left:auto;right:22px;margin:0;width:84px;height:84px;font
 #err{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:30px;text-align:center;background:#140c08;font-size:18px}
 </style>
 <div class="screen" id="menu">
-  <h1>FRY<span>SLIDE</span></h1>
+  <h1 class="t95">9<span>to</span>5</h1>
   <div class="tag">PUT THE FRIES IN THE BAG</div>
   <p>You're the fry, and it's a long shift. Slide down the tray, grab loose fries, dodge the mess, launch into the bag and pull tricks for tips. Clock out at 5, spend your pay, and save up for the big one.</p>
   <button class="go" id="start">Play</button>
@@ -698,7 +699,7 @@ postScene.add(new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMateri
 resize();
 
 /* ---------- game state ---------- */
-const SHIFT0=780,SHIFT1=1020,MINPS=240/170;
+const SHIFT0=540,SHIFT1=1020,MINPS=480/170;   /* 9:00 AM to 5:00 PM, same real length as before */
 const G={state:'menu',level:1,need:14,bagged:0,lives:3,total:0,orders:0,best:0,money:0,dayPay:0,clock:SHIFT0,day:1,drops:0,tricksDay:0,ordersDay:0,combo:0};
 try{G.best=+localStorage.getItem('fryslide.cash')||0;}catch(e){}
 const UPG=[
@@ -820,6 +821,7 @@ function startGame(fresh){
   try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPermission)DeviceMotionEvent.requestPermission().catch(()=>{});}catch(e){}
   if(fresh===true||!hasSave){Object.assign(P,JSON.parse(P0));Object.assign(G,{level:1,total:0,orders:0,money:0,day:1});}
   hasSave=true;
+  $('alert').classList.remove('show');
   Object.assign(G,{state:'play',need:needFor(G.level),bagged:0,lives:maxLives(),dayPay:0,clock:SHIFT0,drops:0,tricksDay:0,ordersDay:0,combo:0});applySkin(P.skin);
   for(const id of['shift','menu','over','moonEnd','pause'])$(id).hidden=true;document.body.classList.add('playing');paused=false;
   G.warn15=false;initAudio();newRun();save();setTimeout(()=>{if(G.state==='play')alertMsg('BREAK AT 5:00<small>CASH IN FOR EXTRAS</small>');},1700);banner((G.day>1?'DAY '+G.day+' · ':'')+'ORDER #'+G.level+'<small>'+G.need+' FRIES · PUT THEM IN THE BAG</small>');
@@ -857,6 +859,7 @@ function shiftOver(){
 }
 function nextShift(){
   if(G.state!=='shift'&&G.state!=='over')return;
+  $('alert').classList.remove('show');
   G.day++;G.clock=SHIFT0;G.dayPay=0;G.lives=maxLives();G.state='play';G.need=needFor(G.level);G.drops=G.tricksDay=G.ordersDay=G.combo=0;
   for(const id of['shift','over'])$(id).hidden=true;document.body.classList.add('playing');applySkin(P.skin);
   G.warn15=false;setTimeout(()=>{if(G.state==='play')alertMsg('BREAK AT 5:00<small>CASH IN FOR EXTRAS</small>');},1700);
