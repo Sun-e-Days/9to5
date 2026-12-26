@@ -608,7 +608,11 @@ function prop(kind){
   if(kind===0){add(G_cup,cupMat);add(G_lid,lidMat,0,0,0,false);const s=add(G_straw,strawMat,.28,4.9,0);s.rotation.z=-.1;}
   else if(kind===1){add(G_bottle,bottleMat);}
   else if(kind===2){add(G_carton,cartonMat);
-    for(let i=0;i<18;i++){const f=add(FRYG[1+(i%3)],fryMat,rnd(-.62,.62),2.0+rnd(0,.6),rnd(-.24,.24));f.rotation.set(Math.PI/2+rnd(-.28,.28),rnd(0,6),rnd(-.28,.28));f.scale.setScalar(1.75);}}
+    /* fries stand on the carton floor and fan out only above the rim, so none poke through the walls */
+    const Z0=new THREE.Vector3(0,0,1),dv=new THREE.Vector3(),tw=new THREE.Quaternion();
+    for(let r=0;r<3;r++)for(let i=0;i<7;i++){const bx=(i-3)/3*.56+rnd(-.03,.03),bz=(r-1)*.2+rnd(-.02,.02),sc=rnd(2.0,2.45)-r*.22,by=rnd(.95,1.2);
+      dv.set(bx*.2+rnd(-.05,.05),1,bz*.12+rnd(-.03,.03)).normalize();const f=add(FRYG[1+((i+r)%3)],fryMat,bx+dv.x*sc*.5,by+dv.y*sc*.5,bz+dv.z*sc*.5);
+      f.quaternion.setFromUnitVectors(Z0,dv).multiply(tw.setFromAxisAngle(Z0,rnd(0,6.28)));f.scale.setScalar(sc);}}
   else if(kind===3){add(G_wrap,paperMat,0,0,0,false).receiveShadow=true;add(G_bunBot,bunMat,0,.05);add(G_patty,pattyMat,0,.66);add(G_cheese,cheeseMat,0,.83).rotation.y=.6;add(G_lettuce,lettuceMat,0,.92);add(G_bunTop,bunMat,0,.98);}
   else{add(G_disp,steelMat,0,1.5);add(new THREE.BoxGeometry(1.7,.5,.2),dark,0,1.1,.76);const n=add(G_napkin,white,0,1.2,.84);n.rotation.x=-.2;}
   return g;
@@ -1178,7 +1182,7 @@ canvas.addEventListener('webglcontextrestored',()=>resize());
 function boot(d){if(d&&d.best)G.best=Math.max(G.best,d.best);hasSave=load();applySkin(P.skin);const lv=G.level;G.level=1;newRun();G.level=lv;G.state='menu';player.visible=true;
   if(hasSave){$('start').textContent='Continue · Day '+G.day+' · '+money(G.money).replace('.00','');$('newg').hidden=false;}
   requestAnimationFrame(frame);}
-window.fry={ui:{shopCards,ico,GOALS,GME_NEED},G,R,P,step,render:draw,stop:()=>{running=false;},keys,start:()=>startGame(true),BAGW,BAGD,applySkin,shiftOver:()=>shiftOver()};
+window.fry={scenery,ui:{shopCards,ico,GOALS,GME_NEED},G,R,P,step,render:draw,stop:()=>{running=false;},keys,start:()=>startGame(true),BAGW,BAGD,applySkin,shiftOver:()=>shiftOver()};
 /* test hook: frame one kind of object up close */
 fry.look=kind=>{
   let tx=0,ty=0,tz=0,d=3;
