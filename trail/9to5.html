@@ -375,24 +375,25 @@ function smoothNormals(g){
 /* a crinkle-cut fry: squared section, zigzag ridges along its length on every face, blunt wavy ends. Long axis = z. */
 function fryGeo(seed,len,wid,cs,ls,amp){
   const g=new THREE.BoxGeometry(1,1,1,cs,cs,ls),p=g.attributes.position,col=new Float32Array(p.count*3);
-  const bend=(h3(seed,1,2)-.5)*.1,sag=(h3(seed,3,4)-.5)*.05,asp=.78+.2*h3(seed,5,6),R=.2,per=.112,ph=h3(seed,7,8)*6.28,A=wid*.092*(amp===undefined?1:amp);
-  const tri=a=>{const s=Math.sin(a);return .35*(Math.asin(s)*2/Math.PI)+.65*s;};
+  const bend=(h3(seed,1,2)-.5)*.12,sag=(h3(seed,3,4)-.5)*.06,twist=(h3(seed,9,2)-.5)*.35,asp=.8+.16*h3(seed,5,6),R=.26,per=.082,ph=h3(seed,7,8)*6.28,A=wid*.085*(amp===undefined?1:amp);
+  const tri=a=>{const s=Math.sin(a);return .18*(Math.asin(s)*2/Math.PI)+.82*s;};
   for(let i=0;i<p.count;i++){
     let x=p.getX(i)*2,y=p.getY(i)*2,z=p.getZ(i);
     const cx=clamp(x,-(1-R),1-R),cy=clamp(y,-(1-R),1-R);let dx=x-cx,dy=y-cy;const d=Math.hypot(dx,dy);
     if(d>R){dx*=R/d;dy*=R/d;}x=cx+dx;y=cy+dy;
     const edge=clamp(d/R,0,1),t=Math.abs(z)*2,tip=clamp((t-.86)/.14,0,1);
     const k=(1-.16*tip*tip)*(1+.05*(n3(x*1.7+seed,y*1.7,z*9+seed*3)-.5));
-    const zl=z*len,w1=tri(zl/per*6.283+ph),w2=tri(zl/per*6.283+ph+1.9);
-    const crest=Math.abs(y)>=Math.abs(x)?.5+.5*w1*Math.sign(y):.5+.5*w2*Math.sign(x);
+    const zl=z*len,w=tri(zl/per*6.283+ph),fy=clamp((Math.abs(y)-Math.abs(x))*3+.5,0,1),tipf=1-tip;
+    const crest=.5+.5*w;
     const zz=z+(t>.999?Math.sign(z)*.008*(1+n3(x*3,y*3,seed)):0);
-    p.setXYZ(i,x*.5*wid*k+A*w2+bend*len*(z*z-.08),y*.5*wid*asp*k+A*w1+sag*len*(z*z-.08),zz*len);
+    const X0=x*.5*wid*k+Math.sign(x)*A*w*(1-fy)*tipf*clamp(Math.abs(x)*1.4,0,1),Y0=y*.5*wid*asp*k+Math.sign(y)*A*w*fy*tipf*clamp(Math.abs(y)*1.4,0,1),tw=twist*z,ct=Math.cos(tw),st=Math.sin(tw);
+    p.setXYZ(i,X0*ct-Y0*st+bend*len*(z*z-.08),X0*st+Y0*ct+sag*len*(z*z-.08),zz*len);
     col[i*3]=edge;col[i*3+1]=clamp((t-.8)/.2,0,1);col[i*3+2]=crest;
   }
   g.setAttribute('color',new THREE.BufferAttribute(col,3));smoothNormals(g);return g;
 }
 function fryMatFor(key,pale,gold,brown,extra,opts){const v=c=>'vec3('+c.join(',')+')';
-  return inject(new THREE.MeshStandardMaterial(Object.assign({vertexColors:true,roughness:.55,metalness:0,envMapIntensity:.9},opts||{})),key,{
+  return inject(new THREE.MeshPhysicalMaterial(Object.assign({vertexColors:true,roughness:.55,metalness:0,envMapIntensity:.9,clearcoat:.45,clearcoatRoughness:.32},opts||{})),key,{
   color:`
   vec3 q=vOP*30.;float n1=fbm(q*.5),n2=vn(q*2.4),n3=vn(q*8.);
   vec3 pale=`+v(pale)+`,gold=`+v(gold)+`,brown=`+v(brown)+`;`+(extra||'')+`
@@ -402,16 +403,24 @@ function fryMatFor(key,pale,gold,brown,extra,opts){const v=c=>'vec3('+c.join(','
   c=mix(c,brown,vColor.r*.28*(.5+n2));
   c=mix(c,brown*.9,vColor.g*.3);
   c*=.92+.16*n3;c=mix(c,pale*1.1,(1.-cr)*.25);
-  vec3 sc=vOP*170.;float hs=h31(floor(sc)+3.);gSalt=step(.978,hs)*smoothstep(.5,.22,length(fract(sc)-.5));
+  vec3 bq=vOP*70.,bi=floor(bq);vec3 bo=vec3(h31(bi+1.),h31(bi+2.),h31(bi+3.))-.5;float br=.12+.2*h31(bi+4.);float bl=step(.62,h31(bi+11.))*smoothstep(br,br*.25,length(fract(bq)-.5-bo*.5));
+  c=mix(c,brown*1.1,bl*.4);c=mix(c,c*vec3(1.04,.97,.86),smoothstep(.3,.8,vn(vOP*14.)));
+  vec3 sc=vOP*170.;float hs=h31(floor(sc)+3.);gSalt=step(.992,hs)*smoothstep(.5,.22,length(fract(sc)-.5));
   c=mix(c,vec3(.97,.97,.95),gSalt);
   gGrease=(1.-cr)*.7+.3*smoothstep(.45,.7,fbm(q*.4+3.));
   diffuseColor.rgb=c;`,
   rough:`roughnessFactor=mix(mix(.74,.3,gGrease),.1,gSalt);`,
-  normal:`vec3 q=vOP*30.;float h=vn(q*8.)*.3+fbm(q*2.6)*.3+gSalt*2.;normal=bumpIt(-vViewPosition,normal,h,.005);`,
+  normal:`vec3 q=vOP*30.;vec3 bq=vOP*70.,bi=floor(bq);vec3 bo=vec3(h31(bi+1.),h31(bi+2.),h31(bi+3.))-.5;float br=.12+.2*h31(bi+4.);float bl=step(.62,h31(bi+11.))*smoothstep(br,br*.25,length(fract(bq)-.5-bo*.5));float h=vn(q*8.)*.3+vn(q*19.)*.12+fbm(q*2.6)*.3+bl*.7+gSalt*2.;normal=bumpIt(-vViewPosition,normal,h,.0055);`,
   emissive:`totalEmissiveRadiance+=vec3(.95,.5,.08)*pow(1.-abs(dot(normalize(vViewPosition),normal)),2.6)*.06;`});}
-const fryMat=fryMatFor('fry',[.82,.60,.17],[.72,.43,.065],[.40,.17,.022]);
-const FRYG=[fryGeo(1.3,1.3,.2,6,120),fryGeo(4.1,1.05,.18,4,64),fryGeo(7.7,.95,.175,4,56),fryGeo(9.2,1.15,.17,4,64),fryGeo(12.6,.8,.18,4,40)];
+const fryMat=fryMatFor('fry',[.86,.64,.26],[.74,.44,.10],[.42,.19,.04]);
+const FRYG=[fryGeo(1.3,1.3,.2,12,260),fryGeo(4.1,1.05,.18,4,64),fryGeo(7.7,.95,.175,4,56),fryGeo(9.2,1.15,.17,4,64),fryGeo(12.6,.8,.18,4,40)];
 const player=new THREE.Mesh(FRYG[0],fryMat);player.castShadow=true;scene.add(player);player.rotation.order='YXZ';
+/* real salt crystals: tiny glossy cubes scattered on the surface */
+const NSALT=120,salt=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.14,metalness:0,clearcoat:1,clearcoatRoughness:.05,envMapIntensity:1.7,emissive:0x222222}),NSALT);salt.frustumCulled=false;player.add(salt);
+function placeSalt(geo){const p=geo.attributes.position,nn=geo.attributes.normal,m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),v=new THREE.Vector3(),n=new THREE.Vector3(),sc=new THREE.Vector3();
+  for(let i=0;i<NSALT;i++){const j=(Math.random()*p.count)|0;v.fromBufferAttribute(p,j);n.fromBufferAttribute(nn,j);const s=.004+Math.random()*.0065;v.addScaledVector(n,s*.15);
+    e.set(Math.random()*6.28,Math.random()*6.28,Math.random()*6.28);q.setFromEuler(e);sc.set(s,s*(.7+Math.random()*.5),s);m.compose(v,q,sc);salt.setMatrixAt(i,m);}salt.instanceMatrix.needsUpdate=true;}
+placeSalt(FRYG[0]);
 /* fry styles you can buy */
 function withCol(g,fn){const p=g.attributes.position,c=new Float32Array(p.count*3);for(let i=0;i<p.count;i++)c.set(fn(p.getX(i),p.getY(i),p.getZ(i)),i*3);g.setAttribute('color',new THREE.BufferAttribute(c,3));return g;}
 const curlyGeo=(()=>{
@@ -436,7 +445,7 @@ const SKIN={
   waffle:{geo:waffleGeo,mat:fryMatFor('fry_waffle',[.82,.60,.17],[.70,.40,.06],[.40,.17,.022],WAFFLE_HOLES,{side:THREE.DoubleSide})},
   gold:{geo:FRYG[0],mat:new THREE.MeshStandardMaterial({color:0xffc22e,roughness:.2,metalness:1,envMapIntensity:1.9})}
 };
-function applySkin(id){const s=SKIN[id]||SKIN.classic;player.geometry=s.geo;player.material=s.mat;}
+function applySkin(id){const s=SKIN[id]||SKIN.classic;player.geometry=s.geo;player.material=s.mat;salt.visible=id!=='gold';if(salt.visible)placeSalt(s.geo);}
 
 /* ---------- tray, counter, bag ---------- */
 const W=6,HW=W/2,RAMP=7,RAMPH=1.6,COUNTER=-3.2,BAGTOP=.8,GRAV=14;
@@ -1236,7 +1245,7 @@ window.fry={scenery,ui:{shopCards,ico,GOALS,GME_NEED},G,R,P,step,render:draw,sto
 /* icon hook: the real fry model alone on a clear background */
 fry.hero=S=>{const trt=new THREE.WebGLRenderTarget(S,S);trt.texture.encoding=THREE.sRGBEncoding;const sc=new THREE.Scene();sc.environment=scene.environment;
   sc.add(new THREE.HemisphereLight(0xfff0d8,0x40200c,.9));const d=new THREE.DirectionalLight(0xfff0d0,2.1);d.position.set(-3,4,4);sc.add(d);const r=new THREE.DirectionalLight(0xff7a30,1.2);r.position.set(4,-1,-2);sc.add(r);
-  const m=new THREE.Mesh(SKIN.classic.geo,SKIN.classic.mat);m.rotation.set(.5,.62,.0);sc.add(m);const cam=new THREE.PerspectiveCamera(26,1,.1,20);cam.position.set(0,.5,2.5);cam.lookAt(0,0,0);
+  const m=new THREE.Mesh(SKIN.classic.geo,SKIN.classic.mat);m.rotation.set(.5,.62,.0);sc.add(m);m.add(salt.clone());const cam=new THREE.PerspectiveCamera(26,1,.1,20);cam.position.set(0,.5,2.5);cam.lookAt(0,0,0);
   const px=new Uint8Array(S*S*4);renderer.setClearColor(0x000000,0);renderer.setRenderTarget(trt);renderer.clear();renderer.render(sc,cam);renderer.readRenderTargetPixels(trt,0,0,S,S,px);renderer.setRenderTarget(null);trt.dispose();
   const c=mkCanvas(S,S),g=c.getContext('2d'),im=g.createImageData(S,S);for(let y=0;y<S;y++)im.data.set(px.subarray((S-1-y)*S*4,(S-y)*S*4),y*S*4);g.putImageData(im,0,0);return c.toDataURL('image/png');};
 /* test hook: frame one kind of object up close */

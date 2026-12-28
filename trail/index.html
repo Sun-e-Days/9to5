@@ -170,7 +170,7 @@ html,body{background:radial-gradient(ellipse at 50% 20%,#1a1630,#050508 70%) fix
 const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v);};
 const usd=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
-const VER='11',WEEKS=10,BASE_REQ=10000,RENT=400,SAVE='tendietrail.save',TOMB='tendietrail.tombs',AGE='tendietrail.age';
+const VER='12',WEEKS=10,BASE_REQ=10000,RENT=400,SAVE='tendietrail.save',TOMB='tendietrail.tombs',AGE='tendietrail.age';
 let S=null,cur=[],scene='title',sound=true,AUTO=false;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -183,7 +183,7 @@ $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'SOUND ON':'SOUND 
 
 /* ---------- screen: pre-rendered scene pictures + text + choices ---------- */
 let shownScene='',flip=0;
-const SCENES=['title','kitchen','basement','trail','river','firm','grave','gas','gas_bus','house_mom','house_rick','house_driver','house_dale','house_suit'],FACES=['pface_calm','pface_up','pface_down','pface_fried'];
+const SCENES=['title','fries','kitchen','basement','trail','river','firm','grave','gas','gas_bus','house_mom','house_rick','house_driver','house_dale','house_suit'],FACES=['pface_calm','pface_up','pface_down','pface_fried'];
 const own=k=>!!(S&&S.own&&S.own[k]);
 function sceneLayers(k){const o=[];if(k==='basement'||k==='trail'){if(own('mon6'))o.push(k+'_mon6');else if(own('mon2'))o.push(k+'_mon2');}if(k==='basement'){if(own('neon'))o.push('basement_neon');if(own('poster'))o.push('basement_poster');}return o;}
 function setScene(){if(AUTO)return;let k=String(scene).replace(':','_');if(!SCENES.includes(k))k='trail';const ov=sceneLayers(k),key=k+'|'+ov.join(',');if(key===shownScene)return;shownScene=key;flip^=1;
@@ -229,7 +229,7 @@ function how(){show(`<h2>HOW THIS WORKS</h2>Each week is one 40-second live sess
 function clockIn(){scene='kitchen';show(`<h2>FRY STATION · 2:47 PM</h2>You are a fry cook. The clock on the wall has not moved since lunch. You have checked. Eleven times.\n\nThere is an order on the rail.`,[['Work the fryer',()=>open9('campaign'),'Play 9to5 until the first order is done'],['Just tell me what happens',kitchen,'Skip the fry game']]);}
 
 /* ---------- the kitchen ---------- */
-function kitchen(){scene='kitchen';const t=['2:47 PM','2:49 PM','2:50 PM','2:50 PM'][S.baskets];
+function kitchen(){scene=S.baskets<3?'fries':'kitchen';const t=['2:47 PM','2:49 PM','2:50 PM','2:50 PM'][S.baskets];
   if(S.baskets<3)return show(`<h2>FRY STATION · ${t}</h2>${['The oil is 350 degrees. Your will to live is room temperature.','The manager walks by and says "smile more." You do not have a mouth. You have a grille.','Your phone buzzes in your apron. Phones are against policy. So is hope.'][S.baskets]}\n\nPay so far today: <span class="a">$${S.baskets*2}</span>`,[['Drop a basket of fries',()=>{S.baskets++;S.cash+=2;kitchen();},'+$2 before taxes']]);
   show(`<h2>FRY STATION · 2:51 PM</h2>Dale from the register rolls over. One of his wheels squeaks. It has squeaked for six years.\n\n"Hey. Can you cover my last hour tonight? My kid has a recital. She plays the dial-up modem."\n\nYou were going to go home and stare at charts until your eyes burned in.`,[
     ['"Go. I got it."',()=>{good(2);S.covered=true;addStress(6);comeUp();},'A good deed. Costs you your evening.'],
