@@ -116,18 +116,38 @@ html,body{background:radial-gradient(ellipse at 50% 20%,#1a1630,#050508 70%) fix
 #choices button:first-child:not(:only-child) small,#choices button:only-child small{color:#5a4300}#choices button:first-child:not(:only-child):after,#choices button:only-child:after{color:#6b5200}
 #choices input+button{background:linear-gradient(180deg,#ffd34d,#ffb800);color:#140d00}#choices input+button:after{color:#6b5200}
 #choices input{font-family:inherit;font-size:16px;color:var(--ink);background:var(--card);border:0;border-radius:16px;padding:14px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+
+#scene .ly{position:absolute;inset:-5%;width:110%;height:110%;opacity:0;transition:opacity .7s ease}#scene .ly.on{opacity:1}
+#scene .ly img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:1;transition:none;animation:none}
+#scene .ly.kba{animation:kba 26s ease-in-out infinite alternate}#scene .ly.kbb{animation:kbb 30s ease-in-out infinite alternate}#scene .ly.walk{animation:walk 9s ease-in-out infinite alternate,bob .62s ease-in-out infinite}
+#pip .pov{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#phone.gold{--gold:#e7c068}#phone.gold #ahead h1{background:linear-gradient(180deg,#fff2c2,#e0b450);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}#phone.gold #pip{box-shadow:0 8px 24px rgba(0,0,0,.6),0 0 0 2px #e0b450}#phone.gold #homebar{background:#e0b450}
+@media (min-width:560px) and (min-height:640px){#phone.gold{box-shadow:0 0 0 2px #8a6a20,0 0 0 11px #c9a24a,0 0 0 13px #f3d98a,0 40px 90px rgba(0,0,0,.8),0 0 120px rgba(255,200,80,.25)}}
+#store{position:fixed;inset:0;z-index:31;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,#1a1630,#050508 70%)}#store[hidden]{display:none}
+#sphone{position:relative;width:100%;height:100%;display:flex;flex-direction:column;background:#0b0b10;color:#f5f5f7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,Arial,sans-serif;padding:max(16px,env(safe-area-inset-top)) 14px max(14px,env(safe-area-inset-bottom));overflow:hidden}
+@media (min-width:560px) and (min-height:640px){#sphone{width:390px;height:min(844px,94vh);border-radius:56px;padding:30px 16px 18px;box-shadow:0 0 0 2px #2a2a30,0 0 0 11px #0d0d10,0 0 0 13px #3a3a42,0 40px 90px rgba(0,0,0,.8)}}
+.sthd{display:flex;justify-content:space-between;align-items:flex-end;padding:4px 4px 0}.sthd small{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;color:#ff3fd2}.sthd h1{margin:2px 0 0;font-size:32px;font-weight:800;letter-spacing:-.02em}
+.stc{text-align:right}.stc small{color:#8e8e93;letter-spacing:0;font-weight:600}.stc b{font-size:21px;font-weight:700}
+.stban{margin:10px 2px 10px;padding:9px 12px;border-radius:14px;font-size:12.5px;font-weight:600;color:#ffd6f4;background:linear-gradient(90deg,rgba(255,63,210,.22),rgba(120,80,255,.2))}
+#stgrid{flex:1;min-height:0;overflow-y:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:2px 2px 10px;-webkit-overflow-scrolling:touch}
+.pc{display:flex;flex-direction:column;border-radius:20px;background:#15151b;box-shadow:inset 0 0 0 1px #24242c;padding:8px 8px 10px}.pc.own{box-shadow:inset 0 0 0 1.5px #1fd67a}
+.pi{border-radius:14px;overflow:hidden;aspect-ratio:1;background:#0f0f14}.pi img{width:100%;height:100%;object-fit:cover;display:block}
+.pc b{font-size:14.5px;font-weight:700;margin:8px 2px 0;line-height:1.2}.pc .pp{font-size:16px;font-weight:800;color:#ffd34d;margin:2px 2px 0}.pc small{font-size:11.5px;color:#a1a1a8;margin:4px 2px 0;line-height:1.3}.pc em{font-style:normal;font-size:11.5px;font-weight:600;color:#6cf0a8;margin:4px 2px 8px;line-height:1.3;flex:1}
+.pc button{font:inherit;font-size:13.5px;font-weight:700;padding:10px 6px;border-radius:999px;border:0;background:linear-gradient(180deg,#ffd34d,#ffb800);color:#140d00}.pc button:disabled{background:#26262e;color:#7a7a82}.pc.own button:disabled{background:rgba(31,214,122,.18);color:#6cf0a8}
+#stclose{flex:none;font:inherit;font-size:17px;font-weight:700;padding:15px;border-radius:999px;border:0;background:#f5f5f7;color:#000;margin-top:4px}
+#sttoast{position:absolute;left:50%;bottom:86px;transform:translate(-50%,10px);width:88%;text-align:center;font-size:13.5px;font-weight:600;padding:10px 14px;border-radius:16px;background:rgba(44,44,50,.94);color:#6cf0a8;opacity:0;transition:opacity .2s,transform .25s;pointer-events:none}#sttoast.on{opacity:1;transform:translate(-50%,0)}
 </style></head><body>
 <div id="arc" hidden><iframe id="arcf" title="9to5" allow="accelerometer; gyroscope"></iframe><div id="arcmsg"></div><button id="arcx">BACK</button></div>
 <div id="app">
   <button id="snd">SOUND ON</button>
-  <div id="scene"><img id="s0" alt=""><img id="s1" alt=""></div>
+  <div id="scene"><div id="s0" class="ly"></div><div id="s1" class="ly"></div></div>
   <div id="bar" hidden></div>
   <div id="text"></div>
   <div id="choices"></div>
   <div id="floor" hidden><div id="phone">
     <div id="sbar"><span id="fclock">9:30</span><span class="r"><span id="fwifi"><i style="height:4px"></i><i style="height:7px"></i><i style="height:10px"></i><i style="height:12px"></i></span><em id="fbatp">80%</em><span id="fbat"><b id="fstress"></b></span></span></div>
     <div id="island"><span id="fnews"></span></div>
-    <div id="ahead"><div id="pip"><img id="fface" src="img/pface_calm.jpg" alt=""></div><div class="tk"><small id="fweek">Week 1</small><h1>$TNDY</h1><small>Tendies Holdings</small></div><div class="px"><b id="fprice">$100.00</b><span id="fchg">+0.00%</span></div></div>
+    <div id="ahead"><div id="pip"><img id="fface" src="img/pface_calm.jpg" alt=""><img class="pov" data-it="chain" alt="" style="display:none"><img class="pov" data-it="grille" alt="" style="display:none"><img class="pov" data-it="goldphone" alt="" style="display:none"></div><div class="tk"><small id="fweek">Week 1</small><h1>$TNDY</h1><small>Tendies Holdings</small></div><div class="px"><b id="fprice">$100.00</b><span id="fchg">+0.00%</span></div></div>
     <div id="acct"><div><small>Account</small><b id="feq">$0</b></div><div><small>Open position</small><b id="fpnl">None</b></div></div>
     <div id="fwrap"><canvas id="fc"></canvas><div id="fover"></div><div id="ftoast"></div></div>
     <div id="ftrack"><u id="ftime"></u></div>
@@ -135,6 +155,13 @@ html,body{background:radial-gradient(ellipse at 50% 20%,#1a1630,#050508 70%) fix
     <div id="fbtn"><button id="fshort">Short<small>bet it drops</small></button><button id="flong">Buy<small>bet it rips</small></button><button id="fclose">Close</button></div>
     <div id="homebar"></div>
     <div id="fcard"></div>
+  </div></div>
+  <div id="store" hidden><div id="sphone">
+    <div class="sthd"><div><small>DRIP DEPOT</small><h1>Shop</h1></div><div class="stc"><small>Balance</small><b id="stcash">$0</b></div></div>
+    <div class="stban">Same-day delivery. No refunds. No questions. No dignity.</div>
+    <div id="stgrid"></div>
+    <div id="sttoast"></div>
+    <button id="stclose">Done shopping</button>
   </div></div>
   <div id="hunt" hidden><div id="hinfo"><span id="ht"></span><span id="hp"></span></div><canvas id="hc"></canvas><div style="height:8px"></div><button id="hbtn">BUY</button></div>
 </div>
@@ -157,8 +184,11 @@ $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'SOUND ON':'SOUND 
 /* ---------- screen: pre-rendered scene pictures + text + choices ---------- */
 let shownScene='',flip=0;
 const SCENES=['title','kitchen','basement','trail','river','firm','grave','gas','gas_bus','house_mom','house_rick','house_driver','house_dale','house_suit'],FACES=['pface_calm','pface_up','pface_down','pface_fried'];
-function setScene(){if(AUTO)return;let k=String(scene).replace(':','_');if(!SCENES.includes(k))k='trail';if(k===shownScene)return;shownScene=k;flip^=1;const im=$('s'+flip),other=$('s'+(flip^1));
-  im.onload=()=>{im.className='on '+(k==='trail'?'walk':flip?'kba':'kbb');other.className=other.className.replace('on','');};im.src='img/'+k+'.jpg?v='+VER;}
+const own=k=>!!(S&&S.own&&S.own[k]);
+function sceneLayers(k){const o=[];if(k==='basement'||k==='trail'){if(own('mon6'))o.push(k+'_mon6');else if(own('mon2'))o.push(k+'_mon2');}if(k==='basement'){if(own('neon'))o.push('basement_neon');if(own('poster'))o.push('basement_poster');}return o;}
+function setScene(){if(AUTO)return;let k=String(scene).replace(':','_');if(!SCENES.includes(k))k='trail';const ov=sceneLayers(k),key=k+'|'+ov.join(',');if(key===shownScene)return;shownScene=key;flip^=1;
+  const ly=$('s'+flip),other=$('s'+(flip^1));ly.className='ly';ly.innerHTML='';const im=new Image();im.alt='';ly.appendChild(im);ov.forEach(n=>{const o=new Image();o.alt='';o.src='img/ov/'+n+'.png?v='+VER;ly.appendChild(o);});
+  im.onload=()=>{ly.className='ly on '+(k==='trail'?'walk':flip?'kba':'kbb');other.className='ly';};im.src='img/'+k+'.jpg?v='+VER;}
 function show(html,choices){setScene();$('text').innerHTML=html;$('text').scrollTop=0;cur=choices;const c=$('choices');c.innerHTML='';
   choices.forEach((ch,i)=>{const b=document.createElement('button');b.innerHTML='<i>'+(i+1)+'.</i>'+ch[0]+(ch[2]?'<small>'+ch[2]+'</small>':'');b.disabled=!!ch[3];b.onclick=()=>{sfx.ok();ch[1]();};c.appendChild(b);});bar();}
 function bar(){const b=$('bar');if(!S||!S.onTrail){b.hidden=true;return;}b.hidden=false;
@@ -167,7 +197,7 @@ function bar(){const b=$('bar');if(!S||!S.onTrail){b.hidden=true;return;}b.hidde
 const cont=(fn,label='Continue')=>[[label,fn]];
 
 /* ---------- run state ---------- */
-function newRun(){S={onTrail:false,cash:0,stress:20,karma:0,tendies:5,wifi:4,week:1,hungry:0,baskets:0,come:'',perk:'',later:[],deck:['driver','bus','guru','chat','car','dale','rick'],hunted:false,hr:0,rentDebt:0,deeds:0,dirt:0,covered:false,mood:'',moodWk:0,lev:3,last:''};}
+function newRun(){S={onTrail:false,cash:0,stress:20,karma:0,tendies:5,wifi:4,week:1,hungry:0,baskets:0,come:'',perk:'',later:[],deck:['driver','bus','guru','chat','car','dale','rick'],hunted:false,hr:0,rentDebt:0,deeds:0,dirt:0,covered:false,mood:'',moodWk:0,lev:3,last:'',own:{}};}
 const save=()=>{if(S&&S.onTrail)store.set(SAVE,S);};
 const addStress=n=>{S.stress=clamp(S.stress+n,0,100);};
 const req=()=>Math.max(5000,BASE_REQ-700*Math.max(0,S.karma));
@@ -226,7 +256,7 @@ const MOOD={
   bear:{h:['Markets shit the bed; analysts blame "vibes"','Bank that said it was fine is not fine','Economist who predicted 9 of the last 2 crashes says: crash'],tag:'Risk-off. Short the rips.'},
   chop:{h:['Market goes up, then down, then up, ends flat, ruins everyone','Traders "cautiously optimistic," meaning clueless','Nothing happens, violently'],tag:'Choppy. Fade the moves, stay small.'},
   squeeze:{h:['Hedge fund caught short; internet smells blood','A subreddit has found a new stock and God help us all','Short interest at 140%. That is not a typo.'],tag:'Squeeze loading. It rips, then it dies.'}};
-function trail(){scene=S.last?'trail':'basement';S.onTrail=true;save();
+function trail(){scene=S.shopped||!S.last?'basement':'trail';S.shopped=0;S.onTrail=true;save();
   if(S.week>WEEKS)return arrive();
   if(S.moodWk!==S.week){S.moodWk=S.week;const r=Math.random();S.mood=r<.3?'bull':r<.55?'bear':r<.85?'chop':'squeeze';S.head=pick(MOOD[S.mood].h);
     S.garble=S.stress>=70&&Math.random()<.4;if(S.garble)S.head=pick(MOOD[pick(Object.keys(MOOD).filter(k=>k!==S.mood))].h);}
@@ -234,9 +264,10 @@ function trail(){scene=S.last?'trail':'basement';S.onTrail=true;save();
   const extra=[3,6,9].includes(S.week)?'\n<span class="a">$TNDY reports earnings at the bell this week.</span>':(S.week===4||S.week===8)?'\n<span class="a">Rent is due. Mom knows where you live. You live in her basement.</span>':'';
   show(`<h2>WEEK ${S.week} OF ${WEEKS}</h2>${S.last?S.last+'\n\n':''}<span class="news">PRE-MARKET: ${S.head}</span>${noWifi?'<span class="r">The Wi-Fi is dead. No trading until it is fixed.</span>':''}${hint}${extra}`,[
     ['Open the app',startSession,noWifi?'No Wi-Fi':'Market opens. 40 seconds, live.',noWifi],
+    ['Shop DRIP DEPOT',openStore,'Monitors, grillz, bling. Dumb shit you do not need.'],
     ['Gas station',shop,'Tendies, Wi-Fi, a quiet minute'],
     ['Pick up a shift',()=>open9('shift'),(S.shiftOrders||0)>=5?'No more hours this week':'Play 9to5. $40 an order, up to 5 a week',(S.shiftOrders||0)>=5],
-    ['Skip the week and rest',()=>{addStress(-(25+3*Math.max(0,S.karma)));weekEnd('You put your phone face down and went outside. There is a sun. It is fucking bright. Your fans spin down.');},'Cool off']]);}
+    ['Skip the week and rest',()=>{addStress(-(25+3*Math.max(0,S.karma)+(own('neon')?12:0)));weekEnd('You put your phone face down and went outside. There is a sun. It is fucking bright. Your fans spin down.');},'Cool off']]);}
 function shop(){scene='gas';show(`<h2>GAS STATION</h2>The clerk has never looked up. The hot dogs have been rotating since 2019.\n\nYou have <span class="a">${usd(S.cash)}</span>.`,[
   ['Box of tendies · $15',()=>{S.cash-=15;S.tendies++;shop();},'You have '+S.tendies,S.cash<15],
   ['Wi-Fi repair · $60',()=>{S.cash-=60;S.wifi=Math.min(5,S.wifi+2);shop();},'+2 bars. It is a guy named Todd.',S.cash<60||S.wifi>=5],
@@ -244,6 +275,23 @@ function shop(){scene='gas';show(`<h2>GAS STATION</h2>The clerk has never looked
   ['Back',trail]]);}
 function weekEnd(line){if(S.tendies>0){S.tendies--;S.hungry=0;}else{S.hungry++;addStress(14);line+='\n<span class="r">The freezer is empty. You suck the grease out of a pizza box.</span>';}
   if(dead())return;S.last=line;S.week++;S.shiftOrders=0;S.shiftPay=0;trail();}
+
+/* ---------- DRIP DEPOT: the online store ---------- */
+const SHOP=[
+  {id:'mon2',n:'Second monitor',p:250,d:'Two charts. Twice the losses. Mounts on the wagon.',perk:'Breaking news shows up a beat sooner.'},
+  {id:'mon6',n:'Six-screen battlestation',p:1200,req:'mon2',d:'A full rig on your wagon. Mom says it hums through the floor.',perk:'News even sooner. You can almost see the future.'},
+  {id:'chain',n:'Bling chain',p:650,d:'Gold rope with a big $ pendant. Heavy. Rattles when you type.',perk:'Battery drains slower. Confidence is a drug.'},
+  {id:'grille',n:'Gold grillz',p:400,d:'Your mouth grille, dipped in gold. Mom hates it.',perk:'Does nothing. Looks incredible.'},
+  {id:'goldphone',n:'24K phone case',p:900,d:'Solid gold back. The trading app goes gold too.',perk:'Your broker respects you now. He does not.'},
+  {id:'neon',n:'HUSTLE neon sign',p:300,d:'Hot pink. Buzzes all night. So do you.',perk:'Resting cools you off more.'},
+  {id:'poster',n:'Supercar poster',p:40,d:'An orange supercar and the word SOMEDAY.',perk:'Closest you will get. For now.'}];
+function openStore(){if(AUTO)return;$('store').hidden=false;storeDraw();}
+function storeDraw(){$('stcash').textContent=usd(S.cash);$('stgrid').innerHTML=SHOP.map(it=>{const has=own(it.id),lock=it.req&&!own(it.req),poor=S.cash<it.p+25;
+  return `<div class="pc${has?' own':''}"><div class="pi"><img src="img/shop_${it.id}.png?v=${VER}" alt=""></div><b>${it.n}</b><span class="pp">${usd(it.p)}</span><small>${it.d}</small><em>${it.perk}</em><button data-id="${it.id}" ${has||lock||poor?'disabled':''}>${has?'Owned':lock?'Needs a second monitor':poor?'Too broke':'Buy now'}</button></div>`;}).join('');}
+function buy(id){const it=SHOP.find(x=>x.id===id);if(!it||own(id)||S.cash<it.p+25||(it.req&&!own(it.req)))return;S.cash-=it.p;S.own[id]=1;S.bought=(S.bought||0)+it.p;sfx.cash();try{navigator.vibrate&&navigator.vibrate([12,40,12]);}catch(e){}save();storeDraw();
+  const e=$('sttoast');e.textContent='Ordered: '+it.n+'. Delivered same day by a rusty robot.';e.className='on';clearTimeout(buy.t);buy.t=setTimeout(()=>e.className='',2200);}
+$('stgrid').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)buy(b.dataset.id);};
+$('stclose').onclick=()=>{$('store').hidden=true;S.shopped=1;S.last=Object.keys(S.own).length?'Your packages are here. The basement has never looked worse, or better.':S.last;trail();};
 
 /* ---------- THE TRADING FLOOR: one live session per week ---------- */
 const SESS=40,CAND=.5,TICK=.05,FEE=.003,LEVN={1:'SAFE',3:'RISKY',10:'DEGEN'};
@@ -267,7 +315,7 @@ function startSession(){S.lev=S.lev||3;S.last='';
   F={t:-2.2,p:100,p0:100,hist:[100],mu:0,sig:.01,segEnd:0,lev:S.lev,pos:0,entry:0,trades:0,start:S.cash,flash:null,nextNews:rnd(4,8),jump:0,jumpT:0,q:queueCards(),card:null,nextCard:rnd(5,8),
      earn:[3,6,9].includes(S.week),earnT:SESS*.72,earnDone:false,earnUp:(S.perk==='napkin'&&S.week===3)?true:Math.random()<.5+(S.perk==='grandpa'?.12:0)+.02*clamp(S.karma,-3,5),frozen:0,done:false,shake:0,acc:0,peak:S.cash};
   if(AUTO){while(!F.done)fStep(TICK);return;}
-  scene='basement';$('floor').hidden=false;$('fweek').textContent='Week '+S.week+' of '+WEEKS;pipFace='';fLev();fLast=performance.now();requestAnimationFrame(fLoop);}
+  scene='basement';$('floor').hidden=false;$('fweek').textContent='Week '+S.week+' of '+WEEKS;pipFace='';$('phone').classList.toggle('gold',own('goldphone'));fLev();fLast=performance.now();requestAnimationFrame(fLoop);}
 function fStep(dt){const f=F;f.t+=dt;if(f.t<0)return;if(AUTO&&TT.bot)TT.bot(f);
   /* price: regime by this week's market */
   if(f.t>=f.segEnd){f.segEnd=f.t+rnd(2.5,6);const m=S.mood,ph=f.t/SESS;
@@ -279,7 +327,7 @@ function fStep(dt){const f=F;f.t+=dt;if(f.t<0)return;if(AUTO&&TT.bot)TT.bot(f);
   if(f.jumpT>0){dr+=f.jump*dt;f.jumpT-=dt;}
   f.p=Math.max(1,f.p*Math.exp(dr));f.acc+=dt;if(f.acc>=.25){f.acc-=.25;f.hist.push(f.p);}
   /* breaking news: banner first, then the move */
-  if(!f.flash&&f.t>=f.nextNews&&f.t<SESS-4&&!(f.earn&&!f.earnDone&&f.t>f.earnT-3)){const gp=S.mood==='bull'?.65:S.mood==='bear'?.35:.5,good=Math.random()<gp,lie=S.stress>=70&&Math.random()<.35;f.flash={good,txt:pick(NEWS[(good!==lie)?'good':'bad']),cd:1.1,lie,dud:Math.random()<.25};f.nextNews=f.t+rnd(7,11);if(!AUTO){beep(1200,.05);beep(900,.05);}}
+  if(!f.flash&&f.t>=f.nextNews&&f.t<SESS-4&&!(f.earn&&!f.earnDone&&f.t>f.earnT-3)){const gp=S.mood==='bull'?.65:S.mood==='bear'?.35:.5,good=Math.random()<gp,lie=S.stress>=70&&Math.random()<.35;f.flash={good,txt:pick(NEWS[(good!==lie)?'good':'bad']),cd:1.1+(own('mon2')?.25:0)+(own('mon6')?.4:0),lie,dud:Math.random()<.25};f.nextNews=f.t+rnd(7,11);if(!AUTO){beep(1200,.05);beep(900,.05);}}
   if(f.flash){f.flash.cd-=dt;if(f.flash.cd<=0&&!f.flash.hit){f.flash.hit=1;if(f.flash.dud){toast('Priced in. Nothing happens.');}else{f.jump=(f.flash.good?1:-1)*rnd(.035,.07)/.6;f.jumpT=.6;f.shake=.5;}}if(f.flash.cd<-2.2)f.flash=null;}
   /* earnings at the bell */
   if(f.earn&&!f.earnDone&&f.t>=f.earnT+4){f.earnDone=true;f.p*=f.earnUp?1+rnd(.1,.18):1-rnd(.1,.18);f.shake=1;f.hist.push(f.p);if(!AUTO)(f.earnUp?sfx.good:sfx.bad)();toast(f.earnUp?'$TNDY BEATS. "Record quarter" said nine times.':'$TNDY MISSES. "Headwinds."',f.earnUp?'g':'r');}
@@ -291,7 +339,7 @@ function fStep(dt){const f=F;f.t+=dt;if(f.t<0)return;if(AUTO&&TT.bot)TT.bot(f);
   else if(f.q.length&&f.t>=f.nextCard&&f.t<SESS-6){openCard(f.q.shift());f.nextCard=f.t+rnd(9,12);}
   /* stress: holding size cooks you, being flat cools you */
   const eq=eqNow(),un=f.pos?eq/S.cash-1:0;f.peak=Math.max(f.peak,eq);
-  S.stress=clamp(S.stress+(f.pos?({1:.15,3:.55,10:1.5}[f.lev]+(un<0?Math.min(1.6,-un*4):0)):-.55)*dt,0,100);
+  S.stress=clamp(S.stress+(f.pos?({1:.15,3:.55,10:1.5}[f.lev]+(un<0?Math.min(1.6,-un*4):0))*(own('chain')?.85:1):-.55)*dt,0,100);
   if(f.pos&&S.stress>=80&&un>.03&&Math.random()<.035*dt*20/20*1){fClose('PANIC SOLD.');}
   else if(!f.pos&&S.stress>=62&&f.frozen<=0&&Math.random()<.02*dt*20/20){const d=Math.random()<.5?1:-1;fOpen(d);toast('FAT FINGER. Your claw slipped '+(d>0?'LONG':'SHORT')+'.','r');}
   if(f.frozen>0)f.frozen-=dt;if(f.shake>0)f.shake-=dt;
@@ -343,7 +391,7 @@ function openCard(id){const c=CARDS[id]();c.left=c.o.length>1?8:4.5;c.max=c.left
 function cardPick(i,silent){const c=F.card;if(!c)return;if(c.o[i][2])i=c.def;if(c.o[i][2])i=c.o.length-1;const msg=c.o[i][1]();if(c.done)c.done();F.card=null;if(!AUTO){$('fcard').className='';if(!silent)toast(c.who+': '+msg);}}
 let fLast=0;
 function fLev(){document.querySelectorAll('#flev button').forEach(b=>b.className=+b.dataset.l===F.lev?'on':'');}
-function fLoop(now){if(!F||F.done)return;let dt=Math.min(.1,(now-fLast)/1000);fLast=now;while(dt>0&&!F.done){fStep(Math.min(TICK,dt));dt-=TICK;}if(F.done)return;fDraw();requestAnimationFrame(fLoop);}
+function fLoop(now){if(!F||F.done||window.__manual)return;let dt=Math.min(.1,(now-fLast)/1000);fLast=now;while(dt>0&&!F.done){fStep(Math.min(TICK,dt));dt-=TICK;}if(F.done)return;fDraw();requestAnimationFrame(fLoop);}
 let pipFace='';
 function fDraw(){const f=F,c=$('fc'),x=c.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1),W=c.width=Math.round(c.clientWidth*dpr),H=c.height=Math.round(c.clientHeight*dpr);
   const eq=eqNow(),un=f.pos?eq-S.cash:0,chg=f.p/f.p0-1,up=chg>=0,UP='#1fd67a',DN='#ff4d5e',col=up?UP:DN;
@@ -354,7 +402,7 @@ function fDraw(){const f=F,c=$('fc'),x=c.getContext('2d'),dpr=Math.min(2,window.
   const bat=Math.round(clamp(100-S.stress,0,100));$('fstress').style.width=bat+'%';$('fstress').style.background=bat<=20?DN:bat<=40?'#ffc629':'#f5f5f7';$('fbatp').textContent=bat+'%';
   document.querySelectorAll('#fwifi i').forEach((e,i)=>e.className=i<Math.ceil(S.wifi*4/5)?'':'off');
   $('ftime').style.width=clamp(f.t/SESS,0,1)*100+'%';
-  const face=S.stress>=80?'fried':f.pos&&un<-S.cash*.04?'down':f.pos&&un>S.cash*.06?'up':'calm';if(pipFace!==face){pipFace=face;$('fface').src='img/pface_'+face+'.jpg?v='+VER;}
+  const face=S.stress>=80?'fried':f.pos&&un<-S.cash*.04?'down':f.pos&&un>S.cash*.06?'up':'calm';if(pipFace!==face){pipFace=face;$('fface').src='img/pface_'+face+'.jpg?v='+VER;document.querySelectorAll('#pip .pov').forEach(o=>{const it=o.dataset.it;o.style.display=own(it)?'':'none';if(own(it))o.src='img/ov/pface_'+face+'_'+it+'.png?v='+VER;});}
   /* candlestick chart */
   const sh=((S.stress>60?(S.stress-60)/7:0)+(f.shake>0?f.shake*12:0))*dpr;x.setTransform(1,0,0,1,rnd(-sh,sh),rnd(-sh,sh));x.clearRect(-40,-40,W+80,H+80);
   const cs=(f.cs||[]).concat(f.cc?[f.cc]:[]),N=Math.round(SESS/CAND)+6,padR=58*dpr,cw=(W-padR)/N;
@@ -393,12 +441,13 @@ function epitaph(why){const c=$('choices'),i=document.createElement('input');i.m
   const b=document.createElement('button');b.innerHTML='<i>1.</i>Carve it';b.onclick=()=>{const tb=store.get(TOMB)||[];tb.push((i.value.trim()||'Here lies a fry cook')+' · '+why+', wk '+Math.min(S.week,WEEKS));store.set(TOMB,tb.slice(-6));title();};c.appendChild(b);cur=[['Carve it',b.onclick]];}
 function arrive(){scene='firm';store.del(SAVE);S.onTrail=false;const need=req()-(S.vouch?1000:0),owe=S.rentDebt;S.cash-=owe;S.rentDebt=0;const ok=S.cash>=need;
   const k=S.karma>=5?'People on this trail will tell stories about you. Good ones.':S.karma>=2?'A few people are better off because you rolled through.':S.karma>=0?'You mostly kept to yourself, like a normal amount of asshole.':'Some people cross the street when they see your wagon. They are right to.';
-  const head=`<h2>THE PROP FIRM</h2>${owe?`Mom's back rent comes out first: <span class="r">-${usd(owe)}</span>\n\n`:''}You roll the wagon into the lobby with <span class="a">${usd(S.cash)}</span>.\n\nThe desk asks for ${usd(BASE_REQ)}.${need<BASE_REQ?` But somebody put in a word for you. For you, it's <span class="a">${usd(need)}</span>.`:''}\n\n`;
+  const bl=['chain','grille','goldphone'].filter(own).map(k=>({chain:'a gold chain',grille:'gold grillz',goldphone:'a solid gold phone'}[k]));
+  const head=`<h2>THE PROP FIRM</h2>${bl.length?`You walk in wearing ${bl.join(' and ')}. Security follows you.\n\n`:''}${owe?`Mom's back rent comes out first: <span class="r">-${usd(owe)}</span>\n\n`:''}You roll the wagon into the lobby with <span class="a">${usd(S.cash)}</span>.\n\nThe desk asks for ${usd(BASE_REQ)}.${need<BASE_REQ?` But somebody put in a word for you. For you, it's <span class="a">${usd(need)}</span>.`:''}\n\n`;
   if(ok){sfx.good();show(head+`<span class="big">YOU MADE IT</span>They hand you a lanyard and a desk with no wheels. You have never been so proud of a lanyard.\n\n<span class="d">${k}\nGood deeds: ${S.deeds} · Dirt: ${S.dirt}</span>\n\nEND OF CHAPTER ONE\nNext leg: The Prop Firm to The Hedge Fund. Coming soon.`,cont(title,'Back to the start'));}
   else{S.over=true;sfx.dead();scene='grave';show(head+`The receptionist looks at the number. Then at you. Then at the number. Then she laughs so hard security comes.\n\n<span class="big">YOU HAVE DIED OF BEING ${usd(need-S.cash)} SHORT</span><span class="d">${k}</span>\n\nThe manager is holding your apron. It is still warm.\n\nWhat should your tombstone say?`,[]);epitaph('came up short');}}
 
 /* ---------- boot + test hook ---------- */
-window.TT={open9,title,startSession,get F(){return F;},fOpen,fClose,eqNow,get S(){return S;},get cur(){return cur;},pick:i=>cur[i][1](),auto(v){AUTO=v;},newRun,kitchen,req};
+window.TT={tick(dt){let r=dt;while(r>1e-9&&F&&!F.done){fStep(Math.min(TICK,r));r-=TICK;}if(F&&!F.done)fDraw();},openStore,buy,SHOP,open9,title,startSession,get F(){return F;},fOpen,fClose,eqNow,get S(){return S;},get cur(){return cur;},pick:i=>cur[i][1](),auto(v){AUTO=v;},newRun,kitchen,req};
 SCENES.concat(FACES).forEach(s=>{const i=new Image();i.src='img/'+s+'.jpg?v='+VER;});
 title();
 })();
