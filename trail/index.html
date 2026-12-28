@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>The Tendie Trail</title>
-<meta name="description" content="The Tendie Trail (test build, 18+): quit the fry station, become a trader, try not to die of margin call.">
+<meta name="description" content="The Tendie Trail (test build, 18+): a 34-year-old robot in his mom's basement tries to become a trader.">
 <meta name="robots" content="noindex">
 <style>
 :root{--g:#7dff8a;--dim:#3f9a4c;--bg:#041006;--amb:#ffc629;--red:#ff6b5e}
@@ -105,6 +105,8 @@ html,body{background:radial-gradient(ellipse at 50% 20%,#1a1630,#050508 70%) fix
 #text .big{font-size:31px;line-height:1.05;font-weight:800;letter-spacing:-.025em;text-align:left;margin:6px 0 12px;color:#fff;background:linear-gradient(180deg,#fff,#ffd96b);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 #text .a{color:var(--amb);font-weight:600}#text .r{color:var(--red);font-weight:600}#text .d{color:var(--mut)}
 #text .news{display:block;border:0;border-radius:16px;padding:10px 13px 11px;margin:4px 0 12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-size:15px;font-weight:600;line-height:1.35}
+#text .note{display:block;position:relative;margin:16px 10px 10px 4px;padding:12px 15px 10px;background:linear-gradient(180deg,#ffef8a,#ffe25c);color:#3a2c00;font-family:'Marker Felt','Bradley Hand','Segoe Print','Comic Sans MS',cursive;font-size:16px;line-height:1.28;border-radius:3px;transform:rotate(-1.6deg);box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 -6px 12px rgba(160,120,0,.12)}
+#text .note:before{content:'';position:absolute;left:50%;top:-9px;width:70px;height:20px;transform:translateX(-50%) rotate(2deg);background:rgba(255,255,255,.35);box-shadow:0 1px 3px rgba(0,0,0,.15)}#text .note b{display:block;text-align:right;font-weight:700;margin-top:4px}
 #choices{padding:4px 14px 0;gap:8px}
 #choices button{position:relative;font-family:inherit;font-size:16px;font-weight:650;text-align:left;color:var(--ink);background:var(--card);border:0;border-radius:18px;padding:14px 40px 14px 16px;box-shadow:inset 0 0 0 1px var(--line);transition:transform .08s,background .15s}
 #choices button:active{transform:scale(.98);background:#1c1c24}#choices button:disabled{opacity:.38}
@@ -141,7 +143,7 @@ html,body{background:radial-gradient(ellipse at 50% 20%,#1a1630,#050508 70%) fix
 const $=id=>document.getElementById(id),rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const gauss=()=>{let u=0,v=0;while(!u)u=Math.random();v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v);};
 const usd=n=>(n<0?'-':'')+'$'+Math.abs(Math.round(n)).toLocaleString('en-US');
-const WEEKS=10,BASE_REQ=10000,RENT=400,SAVE='tendietrail.save',TOMB='tendietrail.tombs',AGE='tendietrail.age';
+const VER='11',WEEKS=10,BASE_REQ=10000,RENT=400,SAVE='tendietrail.save',TOMB='tendietrail.tombs',AGE='tendietrail.age';
 let S=null,cur=[],scene='title',sound=true,AUTO=false;
 const store={get(k){try{return JSON.parse(localStorage.getItem(k));}catch(e){return null;}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}},del(k){try{localStorage.removeItem(k);}catch(e){}}};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -156,7 +158,7 @@ $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'SOUND ON':'SOUND 
 let shownScene='',flip=0;
 const SCENES=['title','kitchen','basement','trail','river','firm','grave','gas','gas_bus','house_mom','house_rick','house_driver','house_dale','house_suit'],FACES=['pface_calm','pface_up','pface_down','pface_fried'];
 function setScene(){if(AUTO)return;let k=String(scene).replace(':','_');if(!SCENES.includes(k))k='trail';if(k===shownScene)return;shownScene=k;flip^=1;const im=$('s'+flip),other=$('s'+(flip^1));
-  im.onload=()=>{im.className='on '+(k==='trail'?'walk':flip?'kba':'kbb');other.className=other.className.replace('on','');};im.src='img/'+k+'.jpg';}
+  im.onload=()=>{im.className='on '+(k==='trail'?'walk':flip?'kba':'kbb');other.className=other.className.replace('on','');};im.src='img/'+k+'.jpg?v='+VER;}
 function show(html,choices){setScene();$('text').innerHTML=html;$('text').scrollTop=0;cur=choices;const c=$('choices');c.innerHTML='';
   choices.forEach((ch,i)=>{const b=document.createElement('button');b.innerHTML='<i>'+(i+1)+'.</i>'+ch[0]+(ch[2]?'<small>'+ch[2]+'</small>':'');b.disabled=!!ch[3];b.onclick=()=>{sfx.ok();ch[1]();};c.appendChild(b);});bar();}
 function bar(){const b=$('bar');if(!S||!S.onTrail){b.hidden=true;return;}b.hidden=false;
@@ -187,12 +189,12 @@ window.addEventListener('message',e=>{const d=e.data;if(!d||d.app!=='9to5'||!arc
 function shiftDone(){const n=Math.min(5,S.shiftOrders||0);scene='basement';S.last='';show(`<h2>SIDE SHIFT</h2>${n?`You worked ${n} order${n>1?'s':''} at the fry station like some kind of employee.\n\n<span class="a">+${usd(S.shiftPay||0)}</span> honest money. It is disgustingly calming.`:'You stood by the fryer for a minute, remembered why you left, and went home.'}`,cont(trail,'Back to the basement'));}
 
 /* ---------- 18+ gate, title ---------- */
-function gate(){scene='title';show(`<span class="big">ADULTS ONLY · 18+</span>THE TENDIE TRAIL contains swearing, crude humor, and robots making catastrophically stupid financial decisions.\n\nNothing sexual. Nothing educational either.\n\n<span class="d">This is a parody. None of it is financial advice. If you take stock tips from a fry cook robot, that one is on you.</span>`,[
+function gate(){scene='title';show(`<span class="big">ADULTS ONLY · 18+</span>THE TENDIE TRAIL contains swearing, crude humor, and a 34-year-old robot making catastrophically stupid financial decisions from his mom's basement.\n\nNothing sexual. Nothing educational either.\n\n<span class="d">This is a parody. None of it is financial advice. If you take stock tips from a fry cook robot, that one is on you.</span>`,[
   ['I am 18 or older',()=>{store.set(AGE,1);title();}],
   ['I am not',()=>show('Go do your homework.\n\nCome back when you can legally lose your own money.',cont(gate,'Back'))]]);}
 function title(){if(!AUTO&&!store.get(AGE))return gate();scene='title';S=null;const sv=store.get(SAVE),tb=store.get(TOMB)||[];
-  show(`<span class="big">THE TENDIE TRAIL</span>From the fry station to the trading floor.\n\nYou are unit FRY-9T05: a fry cook robot with $0, a paper hat, and a firmware bug that feels a lot like ambition.\n\nGet a come-up. Walk out. Reach the Prop Firm with a fat account. Try not to die of margin call.\n`+(tb.length?`\n<span class="d">Dumbasses who came before you:\n${tb.slice(-3).map(t=>'  † '+esc(t)).join('\n')}</span>`:''),
-  [...(sv?[['Continue the trail',()=>{S=sv;trail();},'Week '+sv.week+' · '+usd(sv.cash)]]:[]),['Solo campaign',()=>{newRun();clockIn();},'Quit the fryer. Become a trader. Regret it.'],['Play 9to5',()=>open9('arcade'),'The original fry game. Any time.'],['How this works',how]]);}
+  show(`<span class="big">THE TENDIE TRAIL</span>You are FRY-9T05. You are 34. You fry potatoes for $2 a basket and sleep in a race car bed in your mom's basement.\n\nThis is the year you get rich and move out.<span class="note">Sweetie, you can't live down here forever.\nAlso you're 34.\n<b>- Mom</b></span>`+(tb.length?`<span class="d">Dumbasses who came before you:\n${tb.slice(-3).map(t=>'  † '+esc(t)).join('\n')}</span>`:''),
+  [...(sv?[['Continue the trail',()=>{S=sv;trail();},'Week '+sv.week+' · '+usd(sv.cash)]]:[]),['Solo campaign',()=>{newRun();clockIn();},'Quit the fryer. Become a trader. Move out. Probably.'],['Play 9to5',()=>open9('arcade'),'The original fry game. Any time.'],['How this works',how]]);}
 function how(){show(`<h2>HOW THIS WORKS</h2>Each week is one 40-second live session.\n\n<span class="a">LONG</span> makes money when the line goes up. <span class="a">SHORT</span> makes money when it goes down. <span class="a">CLOSE</span> takes it off the table.\n\n<span class="a">LEVERAGE</span> multiplies everything, including the part where you die. 10x gets liquidated by a sneeze.\n\n<span class="a">NEWS</span> pops up a second before the move. Your phone's <span class="a">BATTERY</span> is your cool: it drains while you hold size. A fried robot fat-fingers orders, panic sells, and misreads headlines.\n\n<span class="a">PEOPLE</span> will interrupt you mid-trade. Doing right costs you now. The trail remembers.\n\nKeep TENDIES in the freezer, WI-FI in the air, and RENT paid to Mom. Reach the Prop Firm in ${WEEKS} weeks with ${usd(BASE_REQ)}.\n\n<span class="d">Keyboard: Up = buy, Down = short, Space = close.</span>`,cont(title,'Back'));}
 function clockIn(){scene='kitchen';show(`<h2>FRY STATION · 2:47 PM</h2>You are a fry cook. The clock on the wall has not moved since lunch. You have checked. Eleven times.\n\nThere is an order on the rail.`,[['Work the fryer',()=>open9('campaign'),'Play 9to5 until the first order is done'],['Just tell me what happens',kitchen,'Skip the fry game']]);}
 
@@ -216,7 +218,9 @@ function walk(){scene='kitchen';show(`<h2>FRY STATION · 2:55 PM</h2>The fryer b
 function out(t){sfx.good();show(`${t}\n\n<span class="big">YOU HAVE LEFT THE FRY STATION</span>${S.covered?'Dale texts: "recital was great. she only crashed twice. I owe you one."\n\n':''}Next stop: Mom\'s basement.`,cont(()=>{S.onTrail=true;if(S.covered)S.later.push({w:3,id:'dalePays'});if(S.perk==='glitch')S.hr=1;trailIntro();},'Hit the trail'));}
 
 /* ---------- the trail: one screen between weeks ---------- */
-function trailIntro(){scene='basement';save();show(`<h2>MOM'S BASEMENT</h2>You push your desk down the stairs. It has wheels now. It is a wagon. You are a pioneer who still lives with his mother. You trade from your phone like a real professional.\n\nThe Prop Firm is <span class="a">${WEEKS} weeks</span> away and wants <span class="a">${usd(BASE_REQ)}</span>.\n\nEach week is one live session. Go LONG, go SHORT, or get out. Pick your leverage. Try not to die.`,cont(trail,'Week 1'));}
+function trailIntro(){scene='basement';save();show(`<h2>MOM'S BASEMENT</h2>You push your desk down the stairs past the race car bed. It has wheels now. It is a wagon. You are a pioneer. A 34-year-old pioneer who still lives with his mother.
+
+You trade from your phone, like a real professional.\n\nThe Prop Firm is <span class="a">${WEEKS} weeks</span> away and wants <span class="a">${usd(BASE_REQ)}</span>.\n\nEach week is one live session. Go LONG, go SHORT, or get out. Pick your leverage. Try not to die.`,cont(trail,'Week 1'));}
 const MOOD={
   bull:{h:['"Stocks only go up," says man who has been right for 11 minutes','Fed chair seen smiling. Futures rip. Nobody asks why.','CEO of everything says "AI." Everything goes up.'],tag:'Risk-on. Buy dips.'},
   bear:{h:['Markets shit the bed; analysts blame "vibes"','Bank that said it was fine is not fine','Economist who predicted 9 of the last 2 crashes says: crash'],tag:'Risk-off. Short the rips.'},
@@ -350,7 +354,7 @@ function fDraw(){const f=F,c=$('fc'),x=c.getContext('2d'),dpr=Math.min(2,window.
   const bat=Math.round(clamp(100-S.stress,0,100));$('fstress').style.width=bat+'%';$('fstress').style.background=bat<=20?DN:bat<=40?'#ffc629':'#f5f5f7';$('fbatp').textContent=bat+'%';
   document.querySelectorAll('#fwifi i').forEach((e,i)=>e.className=i<Math.ceil(S.wifi*4/5)?'':'off');
   $('ftime').style.width=clamp(f.t/SESS,0,1)*100+'%';
-  const face=S.stress>=80?'fried':f.pos&&un<-S.cash*.04?'down':f.pos&&un>S.cash*.06?'up':'calm';if(pipFace!==face){pipFace=face;$('fface').src='img/pface_'+face+'.jpg';}
+  const face=S.stress>=80?'fried':f.pos&&un<-S.cash*.04?'down':f.pos&&un>S.cash*.06?'up':'calm';if(pipFace!==face){pipFace=face;$('fface').src='img/pface_'+face+'.jpg?v='+VER;}
   /* candlestick chart */
   const sh=((S.stress>60?(S.stress-60)/7:0)+(f.shake>0?f.shake*12:0))*dpr;x.setTransform(1,0,0,1,rnd(-sh,sh),rnd(-sh,sh));x.clearRect(-40,-40,W+80,H+80);
   const cs=(f.cs||[]).concat(f.cc?[f.cc]:[]),N=Math.round(SESS/CAND)+6,padR=58*dpr,cw=(W-padR)/N;
@@ -395,7 +399,7 @@ function arrive(){scene='firm';store.del(SAVE);S.onTrail=false;const need=req()-
 
 /* ---------- boot + test hook ---------- */
 window.TT={open9,title,startSession,get F(){return F;},fOpen,fClose,eqNow,get S(){return S;},get cur(){return cur;},pick:i=>cur[i][1](),auto(v){AUTO=v;},newRun,kitchen,req};
-SCENES.concat(FACES).forEach(s=>{const i=new Image();i.src='img/'+s+'.jpg';});
+SCENES.concat(FACES).forEach(s=>{const i=new Image();i.src='img/'+s+'.jpg?v='+VER;});
 title();
 })();
 </script></body></html>
