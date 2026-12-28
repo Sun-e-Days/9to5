@@ -44,6 +44,24 @@ html,body{margin:0;height:100%;background:#000;color:var(--g);font-family:ui-mon
 #arcmsg{position:absolute;left:0;right:0;top:max(64px,calc(env(safe-area-inset-top) + 64px));z-index:2;text-align:center;font-size:13px;font-weight:700;color:var(--amb);text-shadow:0 2px 6px #000;pointer-events:none;padding:0 70px}#hc{width:100%;flex:1;min-height:0;border:2px solid var(--dim);border-radius:6px;background:#000}
 #hinfo{display:flex;justify-content:space-between;font-size:14px;padding:8px 2px}#hbtn{font:inherit;font-size:24px;font-weight:900;padding:18px;border-radius:12px;border:2px solid var(--g);background:rgba(125,255,138,.15);color:var(--g)}
 #hbtn.in{border-color:var(--red);color:var(--red);background:rgba(255,107,94,.15)}
+#floor{position:absolute;inset:0;z-index:6;background:var(--bg);display:flex;flex-direction:column;gap:6px;padding:max(8px,env(safe-area-inset-top)) 10px max(10px,env(safe-area-inset-bottom))}#floor[hidden]{display:none}
+#fcam{position:relative;flex:none;height:18%;min-height:86px;border:2px solid var(--dim);border-radius:10px;overflow:hidden;background:#000}#fface{width:100%;height:100%;object-fit:cover}
+#fweek{position:absolute;left:8px;right:8px;top:6px;font-size:11.5px;color:#fff;text-shadow:0 1px 4px #000;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#fcam u{position:absolute;left:0;bottom:0;height:5px;background:var(--amb);width:0}
+#fstat{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:5px;flex:none;font-size:10.5px;color:var(--dim)}#fstat>div{border:1px solid var(--dim);border-radius:6px;padding:4px 7px}#fstat b{display:block;font-size:19px;color:var(--g)}
+#fstat .sb{display:block;height:12px;margin-top:6px;border-radius:6px;background:rgba(125,255,138,.12);overflow:hidden}#fstress{display:block;height:100%;width:0;background:var(--g)}
+#fnews{flex:none;height:26px;line-height:26px;font-size:13.5px;font-weight:700;text-align:center;border-radius:6px;opacity:0;color:#041006;background:var(--amb);white-space:nowrap;overflow:hidden}#fnews.on{opacity:1;animation:nb .25s steps(2) 3}#fnews.g{background:#7dff8a}#fnews.r{background:#ff6b5e}
+@keyframes nb{50%{opacity:.2}}
+#fwrap{position:relative;flex:1;min-height:0;border:2px solid var(--dim);border-radius:8px;overflow:hidden;background:#020a04}#fc{width:100%;height:100%;display:block}
+#fcard{position:absolute;left:6px;right:6px;top:6px;display:flex;gap:8px;background:rgba(6,16,10,.96);border:2px solid var(--amb);border-radius:10px;padding:8px;transform:translateY(-130%);transition:transform .22s ease;overflow:hidden}#fcard.on{transform:none}
+#fcard img{width:84px;height:84px;object-fit:cover;border-radius:6px;flex:none}#fcard b{color:var(--amb);font-size:12px;letter-spacing:.08em}#fcard p{margin:2px 0 6px;font-size:13px;line-height:1.3;color:#eaffea}
+#fcard .co{display:flex;flex-wrap:wrap;gap:5px}#fcard button{font:inherit;font-size:12.5px;padding:7px 9px;border-radius:7px;border:1.5px solid var(--dim);background:rgba(125,255,138,.1);color:var(--g)}#fcard button:disabled{opacity:.35}#fcard button i{font-style:normal;font-size:9.5px;color:var(--amb)}
+#fcard u{position:absolute;left:0;bottom:0;height:4px;background:var(--amb);width:100%}
+#ftoast{position:absolute;left:8px;right:8px;bottom:8px;text-align:center;font-size:14px;font-weight:700;padding:7px;border-radius:8px;background:rgba(0,0,0,.8);color:#fff;opacity:0;transition:opacity .2s;pointer-events:none}#ftoast.on{opacity:1}#ftoast.g{color:#7dff8a}#ftoast.r{color:#ff6b5e}
+#flev{display:flex;gap:5px;flex:none}#flev button{flex:1;font:inherit;font-size:12px;padding:8px 2px;border-radius:8px;border:1.5px solid var(--dim);background:transparent;color:var(--dim)}#flev button.on{color:#041006;background:var(--amb);border-color:var(--amb);font-weight:900}
+#fbtn{display:flex;gap:8px;flex:none}#fbtn button{flex:1;font:inherit;font-size:24px;font-weight:900;padding:20px 4px;border-radius:14px;border:2px solid;background:rgba(125,255,138,.14);color:var(--g)}
+#fshort{color:var(--red)!important;background:rgba(255,107,94,.14)!important}#fclose{display:none;background:rgba(255,198,41,.12)!important;border-color:var(--amb)!important;font-size:21px!important}
+#fbtn.in #flong,#fbtn.in #fshort{display:none}#fbtn.in #fclose{display:block}
 </style></head><body>
 <div id="arc" hidden><iframe id="arcf" title="9to5" allow="accelerometer; gyroscope"></iframe><div id="arcmsg"></div><button id="arcx">BACK</button></div>
 <div id="app">
@@ -52,6 +70,14 @@ html,body{margin:0;height:100%;background:#000;color:var(--g);font-family:ui-mon
   <div id="bar" hidden></div>
   <div id="text"></div>
   <div id="choices"></div>
+  <div id="floor" hidden>
+    <div id="fcam"><img id="fface" src="img/face_calm.jpg" alt=""><div id="fweek"></div><u id="ftime"></u></div>
+    <div id="fstat"><div>ACCOUNT<b id="feq">$0</b></div><div>THIS TRADE<b id="fpnl">FLAT</b></div><div>STRESS<span class="sb"><i id="fstress"></i></span></div></div>
+    <div id="fnews"></div>
+    <div id="fwrap"><canvas id="fc"></canvas><div id="fcard"></div><div id="ftoast"></div></div>
+    <div id="flev"><button data-l="1">1x SAFE</button><button data-l="3">3x RISKY</button><button data-l="10">10x DEGEN</button></div>
+    <div id="fbtn"><button id="fshort">SHORT</button><button id="flong">LONG</button><button id="fclose">CLOSE</button></div>
+  </div>
   <div id="hunt" hidden><div id="hinfo"><span id="ht"></span><span id="hp"></span></div><canvas id="hc"></canvas><div style="height:8px"></div><button id="hbtn">BUY</button></div>
 </div>
 <script>
@@ -72,20 +98,20 @@ $('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'SOUND ON':'SOUND 
 
 /* ---------- screen: pre-rendered scene pictures + text + choices ---------- */
 let shownScene='',flip=0;
-const SCENES=['title','kitchen','basement','trail','river','firm','grave','gas','gas_bus','house_mom','house_rick','house_driver','house_dale','house_suit'];
+const SCENES=['title','kitchen','basement','trail','river','firm','grave','gas','gas_bus','house_mom','house_rick','house_driver','house_dale','house_suit'],FACES=['face_calm','face_up','face_down','face_fried'];
 function setScene(){if(AUTO)return;let k=String(scene).replace(':','_');if(!SCENES.includes(k))k='trail';if(k===shownScene)return;shownScene=k;flip^=1;const im=$('s'+flip),other=$('s'+(flip^1));
   im.onload=()=>{im.className='on '+(k==='trail'?'walk':flip?'kba':'kbb');other.className=other.className.replace('on','');};im.src='img/'+k+'.jpg';}
 function show(html,choices){setScene();$('text').innerHTML=html;$('text').scrollTop=0;cur=choices;const c=$('choices');c.innerHTML='';
   choices.forEach((ch,i)=>{const b=document.createElement('button');b.innerHTML='<i>'+(i+1)+'.</i>'+ch[0]+(ch[2]?'<small>'+ch[2]+'</small>':'');b.disabled=!!ch[3];b.onclick=()=>{sfx.ok();ch[1]();};c.appendChild(b);});bar();}
 function bar(){const b=$('bar');if(!S||!S.onTrail){b.hidden=true;return;}b.hidden=false;
   const rentIn=S.week<=4?4-S.week:S.week<=8?8-S.week:null;
-  b.innerHTML=`<div class="amb">CASH<b>${usd(S.cash)}</b></div><div class="${S.stress>=70?'hot':''}">STRESS<b>${'█'.repeat(Math.round(S.stress/20))}${'░'.repeat(5-Math.round(S.stress/20))}</b></div><div class="${S.tendies<=1?'hot':''}">TENDIES<b>${S.tendies}</b></div><div class="${S.wifi<=1?'hot':''}">WI-FI<b>${'▮'.repeat(S.wifi)}${'▯'.repeat(5-S.wifi)}</b></div><div>RENT<b>${rentIn===null?'paid up':rentIn===0?'DUE':rentIn+' wk'}</b></div>`;}
+  b.innerHTML=`<div class="amb">CASH<b>${usd(S.cash)}</b></div><div class="${S.stress>=70?'hot':''}">STRESS<b>${'█'.repeat(clamp(Math.round(S.stress/20),0,5))}${'░'.repeat(5-clamp(Math.round(S.stress/20),0,5))}</b></div><div class="${S.tendies<=1?'hot':''}">TENDIES<b>${S.tendies}</b></div><div class="${S.wifi<=1?'hot':''}">WI-FI<b>${'▮'.repeat(S.wifi)}${'▯'.repeat(5-S.wifi)}</b></div><div>RENT<b>${rentIn===null?'paid up':rentIn===0?'DUE':rentIn+' wk'}</b></div>`;}
 const cont=(fn,label='Continue')=>[[label,fn]];
 
 /* ---------- run state ---------- */
-function newRun(){S={onTrail:false,cash:0,stress:20,karma:0,tendies:5,wifi:4,week:1,hungry:0,baskets:0,come:'',perk:'',later:[],deck:['driver','bus','guru','chat','car','dale','rick'],hunted:false,hr:0,rentDebt:0,deeds:0,dirt:0,covered:false,mood:'',moodWk:0,deal:null};}
+function newRun(){S={onTrail:false,cash:0,stress:20,karma:0,tendies:5,wifi:4,week:1,hungry:0,baskets:0,come:'',perk:'',later:[],deck:['driver','bus','guru','chat','car','dale','rick'],hunted:false,hr:0,rentDebt:0,deeds:0,dirt:0,covered:false,mood:'',moodWk:0,lev:3,last:''};}
 const save=()=>{if(S&&S.onTrail)store.set(SAVE,S);};
-const addStress=n=>{S.stress=clamp(Math.round(S.stress+n),0,100);};
+const addStress=n=>{S.stress=clamp(S.stress+n,0,100);};
 const req=()=>Math.max(5000,BASE_REQ-700*Math.max(0,S.karma));
 function good(n){S.karma+=n;S.deeds++;}
 function bad(n){S.karma-=n;S.dirt++;}
@@ -102,7 +128,7 @@ window.addEventListener('message',e=>{const d=e.data;if(!d||d.app!=='9to5'||!arc
   if(d.ev==='ready'){arcReady=true;return;}
   if(d.ev==='order'&&arcMode==='campaign'){S.baskets=3;S.cash+=Math.max(2,Math.round(d.paid||2));$('arcmsg').textContent='Order up. Your phone is buzzing...';setTimeout(()=>{if(arcOpen&&arcMode==='campaign'){close9();kitchen();}},1900);}
   if(d.ev==='order'&&arcMode==='shift'&&S){S.shiftOrders=(S.shiftOrders||0)+1;if(S.shiftOrders<=5){S.shiftPay=(S.shiftPay||0)+40;S.cash+=40;addStress(-3);}$('arcmsg').textContent=S.shiftOrders<=5?'+$40 honest money · order '+S.shiftOrders+' of 5 this week':'That is all the hours they have for you this week.';}});
-function shiftDone(){const n=Math.min(5,S.shiftOrders||0);scene='basement';show(`<h2>SIDE SHIFT</h2>${n?`You worked ${n} order${n>1?'s':''} at the fry station like some kind of employee.\n\n<span class="a">+${usd(S.shiftPay||0)}</span> honest money. It is disgustingly calming.`:'You stood by the fryer for a minute, remembered why you left, and went home.'}`,cont(trail,'Back to the basement'));}
+function shiftDone(){const n=Math.min(5,S.shiftOrders||0);scene='basement';S.last='';show(`<h2>SIDE SHIFT</h2>${n?`You worked ${n} order${n>1?'s':''} at the fry station like some kind of employee.\n\n<span class="a">+${usd(S.shiftPay||0)}</span> honest money. It is disgustingly calming.`:'You stood by the fryer for a minute, remembered why you left, and went home.'}`,cont(trail,'Back to the basement'));}
 
 /* ---------- 18+ gate, title ---------- */
 function gate(){scene='title';show(`<span class="big">ADULTS ONLY · 18+</span>THE TENDIE TRAIL contains swearing, crude humor, and robots making catastrophically stupid financial decisions.\n\nNothing sexual. Nothing educational either.\n\n<span class="d">This is a parody. None of it is financial advice. If you take stock tips from a fry cook robot, that one is on you.</span>`,[
@@ -111,7 +137,7 @@ function gate(){scene='title';show(`<span class="big">ADULTS ONLY · 18+</span>T
 function title(){if(!AUTO&&!store.get(AGE))return gate();scene='title';S=null;const sv=store.get(SAVE),tb=store.get(TOMB)||[];
   show(`<span class="big">THE TENDIE TRAIL</span>From the fry station to the trading floor.\n\nYou are unit FRY-9T05: a fry cook robot with $0, a paper hat, and a firmware bug that feels a lot like ambition.\n\nGet a come-up. Walk out. Reach the Prop Firm with a fat account. Try not to die of margin call.\n`+(tb.length?`\n<span class="d">Dumbasses who came before you:\n${tb.slice(-3).map(t=>'  † '+esc(t)).join('\n')}</span>`:''),
   [...(sv?[['Continue the trail',()=>{S=sv;trail();},'Week '+sv.week+' · '+usd(sv.cash)]]:[]),['Solo campaign',()=>{newRun();clockIn();},'Quit the fryer. Become a trader. Regret it.'],['Play 9to5',()=>open9('arcade'),'The original fry game. Any time.'],['How this works',how]]);}
-function how(){show(`<h2>HOW THIS WORKS</h2>Each week you read the news, then pick one of three trades.\n\n<span class="a">RISK</span> makes money faster and cooks your STRESS. A stressed robot fat-fingers orders, panic sells, misreads headlines and attracts bad luck like a magnet. Max stress is thermal shutdown.\n\n<span class="a">THE NEWS</span> tells you what kind of week it is. Degens feast in a squeeze and get butchered in a crash. Read it.\n\n<span class="a">GOOD DEEDS</span> cost you now. The trail remembers, and so do the people on it. Being a dick is faster. It is also how you die.\n\nKeep TENDIES in the freezer, WI-FI in the air, and RENT paid to Mom.\n\nReach the Prop Firm in ${WEEKS} weeks with ${usd(BASE_REQ)}.`,cont(title,'Back'));}
+function how(){show(`<h2>HOW THIS WORKS</h2>Each week is one 40-second live session.\n\n<span class="a">LONG</span> makes money when the line goes up. <span class="a">SHORT</span> makes money when it goes down. <span class="a">CLOSE</span> takes it off the table.\n\n<span class="a">LEVERAGE</span> multiplies everything, including the part where you die. 10x gets liquidated by a sneeze.\n\n<span class="a">NEWS</span> hits a second before the move. <span class="a">STRESS</span> climbs while you hold size. A fried robot fat-fingers orders, panic sells, and misreads headlines.\n\n<span class="a">PEOPLE</span> will interrupt you mid-trade. Doing right costs you now. The trail remembers.\n\nKeep TENDIES in the freezer, WI-FI in the air, and RENT paid to Mom. Reach the Prop Firm in ${WEEKS} weeks with ${usd(BASE_REQ)}.\n\n<span class="d">Keyboard: Up = long, Down = short, Space = close.</span>`,cont(title,'Back'));}
 function clockIn(){scene='kitchen';show(`<h2>FRY STATION · 2:47 PM</h2>You are a fry cook. The clock on the wall has not moved since lunch. You have checked. Eleven times.\n\nThere is an order on the rail.`,[['Work the fryer',()=>open9('campaign'),'Play 9to5 until the first order is done'],['Just tell me what happens',kitchen,'Skip the fry game']]);}
 
 /* ---------- the kitchen ---------- */
@@ -133,157 +159,150 @@ function walk(){scene='kitchen';show(`<h2>FRY STATION · 2:55 PM</h2>The fryer b
   ['Finish your shift, then quit',()=>{S.cash+=11;good(1);out('You pull the basket, salt the fries, and work until 5 like a sucker with principles.\n\nThen you fold your apron and hand it to the manager. He nods. Once. It is the nicest thing he has ever done.');},'+$11 and your dignity']]);}
 function out(t){sfx.good();show(`${t}\n\n<span class="big">YOU HAVE LEFT THE FRY STATION</span>${S.covered?'Dale texts: "recital was great. she only crashed twice. I owe you one."\n\n':''}Next stop: Mom\'s basement.`,cont(()=>{S.onTrail=true;if(S.covered)S.later.push({w:3,id:'dalePays'});if(S.perk==='glitch')S.hr=1;trailIntro();},'Hit the trail'));}
 
-/* ---------- the trail ---------- */
-function trailIntro(){scene='basement';save();show(`<h2>MOM'S BASEMENT</h2>You push your desk down the stairs. It has wheels now. It is a wagon. You are a pioneer. A pioneer who still lives with his mother.\n\nThe Prop Firm is <span class="a">${WEEKS} weeks</span> away. They take anyone who shows up with <span class="a">${usd(BASE_REQ)}</span> in the account and no visible shame.\n\nRent to Mom is ${usd(RENT)}, due week 4 and week 8.\nYou burn one box of tendies a week. Yes, you are a robot. Do not think about it.`,cont(trail,'Week 1'));}
+/* ---------- the trail: one screen between weeks ---------- */
+function trailIntro(){scene='basement';save();show(`<h2>MOM'S BASEMENT</h2>You push your desk down the stairs. It has wheels now. It is a wagon. You are a pioneer who still lives with his mother.\n\nThe Prop Firm is <span class="a">${WEEKS} weeks</span> away and wants <span class="a">${usd(BASE_REQ)}</span>.\n\nEach week is one live session. Go LONG, go SHORT, or get out. Pick your leverage. Try not to die.`,cont(trail,'Week 1'));}
 const MOOD={
-  bull:{h:['"Stocks only go up," says man who has been right for 11 minutes','Fed chair seen smiling. Markets rip. Nobody asks why.','CEO of everything announces "AI." Everything goes up.'],safe:0,mid:4,yolo:14,tag:'Risk-on. Degens are eating.'},
-  bear:{h:['Markets shit the bed; analysts blame "vibes"','Bank that said it was fine is not fine','Economist who predicted 9 of the last 2 crashes says: crash'],safe:1,mid:-9,yolo:-26,tag:'Risk-off. Cash is a position.'},
-  chop:{h:['Market goes up, then down, then up, ends flat, ruins everyone','Traders "cautiously optimistic," which means they have no clue','Nothing happens, violently'],safe:1,mid:-5,yolo:-6,tag:'Choppy. The house wins.'},
-  squeeze:{h:['Hedge fund caught short; internet smells blood','A subreddit has found a new stock and God help us all','Short interest at 140%. That is not a typo.'],safe:0,mid:2,yolo:30,tag:'A squeeze is on. Go big or go to work.'}};
-function trail(){scene='basement';S.onTrail=true;save();
+  bull:{h:['"Stocks only go up," says man who has been right for 11 minutes','Fed chair seen smiling. Futures rip. Nobody asks why.','CEO of everything says "AI." Everything goes up.'],tag:'Risk-on. Buy dips.'},
+  bear:{h:['Markets shit the bed; analysts blame "vibes"','Bank that said it was fine is not fine','Economist who predicted 9 of the last 2 crashes says: crash'],tag:'Risk-off. Short the rips.'},
+  chop:{h:['Market goes up, then down, then up, ends flat, ruins everyone','Traders "cautiously optimistic," meaning clueless','Nothing happens, violently'],tag:'Choppy. Fade the moves, stay small.'},
+  squeeze:{h:['Hedge fund caught short; internet smells blood','A subreddit has found a new stock and God help us all','Short interest at 140%. That is not a typo.'],tag:'Squeeze loading. It rips, then it dies.'}};
+function trail(){scene=S.last?'trail':'basement';S.onTrail=true;save();
   if(S.week>WEEKS)return arrive();
-  if((S.week===4||S.week===8)&&!S['rent'+S.week])return rent();
   if(S.moodWk!==S.week){S.moodWk=S.week;const r=Math.random();S.mood=r<.3?'bull':r<.55?'bear':r<.85?'chop':'squeeze';S.head=pick(MOOD[S.mood].h);
-    S.garble=S.stress>=70&&Math.random()<.4;if(S.garble){S.head=pick(MOOD[pick(Object.keys(MOOD).filter(k=>k!==S.mood))].h);}
-    S.deal={safe:Math.floor(Math.random()*PLAYS.safe.length),mid:Math.floor(Math.random()*PLAYS.mid.length),yolo:Math.floor(Math.random()*PLAYS.yolo.length)};}
+    S.garble=S.stress>=70&&Math.random()<.4;if(S.garble)S.head=pick(MOOD[pick(Object.keys(MOOD).filter(k=>k!==S.mood))].h);}
   const noWifi=S.wifi<=0,hint=S.karma>=3&&!S.garble?`\n<span class="d">Someone you helped texts: "${MOOD[S.mood].tag}"</span>`:S.stress>=70?'\n<span class="d">Your optics are swimming. You might be reading that wrong.</span>':'';
-  show(`<h2>WEEK ${S.week} OF ${WEEKS}</h2><span class="news">NEWS: ${S.head}</span>${noWifi?'<span class="r">The Wi-Fi is dead. You cannot trade. You can hear Mom streaming her shows just fine.</span>':pick(['The basement hums. The charts wait. A pizza box judges you.','Mom is vacuuming directly above your head. On purpose.','Pre-market looks like a heart monitor in a bad hospital.','You have 14 tabs open. Twelve are the same chart. One is a cooking video.','The dehumidifier is your only coworker. It is a better listener than Dale.'])}${hint}`,[
-    ['Trade',pace,noWifi?'No Wi-Fi':'Pick this week\'s terrible idea',noWifi],
-    ['Hunt the chart',hunt,S.hunted?'Already hunted this week':noWifi?'No Wi-Fi':'Quick day trade. Stake: '+usd(S.cash*.3),S.hunted||noWifi||S.cash<50],
-    ['Rest',()=>{const d=22+3*Math.max(0,S.karma);addStress(-d);endWeek(`You close the laptop. You go outside. There is a sun. It is fucking bright.\n\nYour fans spin down.`);},'Lose the week, cool off'],
+  const extra=[3,6,9].includes(S.week)?'\n<span class="a">$TNDY reports earnings at the bell this week.</span>':(S.week===4||S.week===8)?'\n<span class="a">Rent is due. Mom knows where you live. You live in her basement.</span>':'';
+  show(`<h2>WEEK ${S.week} OF ${WEEKS}</h2>${S.last?S.last+'\n\n':''}<span class="news">PRE-MARKET: ${S.head}</span>${noWifi?'<span class="r">The Wi-Fi is dead. No trading until it is fixed.</span>':''}${hint}${extra}`,[
+    ['Open the laptop',startSession,noWifi?'No Wi-Fi':'40 seconds. Live.',noWifi],
     ['Gas station',shop,'Tendies, Wi-Fi, a quiet minute'],
-    ['Pick up a shift',()=>open9('shift'),(S.shiftOrders||0)>=5?'No more hours this week':'Play 9to5. $40 an order, up to 5 a week',(S.shiftOrders||0)>=5]]);}
-function shop(){scene='gas';show(`<h2>GAS STATION</h2>The clerk does not look up. The clerk has never looked up. The hot dogs have been rotating since 2019.\n\nYou have <span class="a">${usd(S.cash)}</span>.`,[
+    ['Pick up a shift',()=>open9('shift'),(S.shiftOrders||0)>=5?'No more hours this week':'Play 9to5. $40 an order, up to 5 a week',(S.shiftOrders||0)>=5],
+    ['Skip the week and rest',()=>{addStress(-(25+3*Math.max(0,S.karma)));weekEnd('You closed the laptop and went outside. There is a sun. It is fucking bright. Your fans spin down.');},'Cool off']]);}
+function shop(){scene='gas';show(`<h2>GAS STATION</h2>The clerk has never looked up. The hot dogs have been rotating since 2019.\n\nYou have <span class="a">${usd(S.cash)}</span>.`,[
   ['Box of tendies · $15',()=>{S.cash-=15;S.tendies++;shop();},'You have '+S.tendies,S.cash<15],
   ['Wi-Fi repair · $60',()=>{S.cash-=60;S.wifi=Math.min(5,S.wifi+2);shop();},'+2 bars. It is a guy named Todd.',S.cash<60||S.wifi>=5],
-  ['Meditation app · $40',()=>{S.cash-=40;addStress(-12);S.med=S.week;shop();},S.med===S.week?'One per week':'A British voice tells you to breathe. You do not have lungs.',S.cash<40||S.med===S.week],
-  ['Back to the basement',trail]]);}
-function rent(){scene='house:mom';const w=S.week;show(`<h2>WEEK ${w} · RENT</h2>Mom is at the top of the stairs with her arms crossed and her antenna glowing.\n\n"It's the first of the month, sweetie. I did not raise a freeloader. I assembled one, apparently."\n\nRent is <span class="a">${usd(RENT+S.rentDebt)}</span>.`,[
-  ['Pay Mom',()=>{S.cash-=RENT+S.rentDebt;S.rentDebt=0;S['rent'+w]=1;addStress(-4);show('She pats your head. It makes a hollow sound. "My little businessman."',cont(trail));},'',S.cash<RENT+S.rentDebt+25],
-  ['Pay Mom, plus $100 for groceries',()=>{S.cash-=RENT+S.rentDebt+100;S.rentDebt=0;S['rent'+w]=1;good(1);addStress(-8);S.tendies+=2;show('Her eyes leak a little coolant. Later, a plate appears on the stairs.\n\n<span class="a">+2 tendies.</span>',cont(trail));},'A good deed',S.cash<RENT+S.rentDebt+125],
-  ['"Next week, Mom. I promise."',()=>{S.rentDebt+=RENT+50;S['rent'+w]=1;bad(1);addStress(10);S.wifi=Math.max(0,S.wifi-1);show('She sighs the sigh. The one that has a wattage.\n\nLater you notice the Wi-Fi is slower. She will deny it.\n\n<span class="r">You owe it at the Prop Firm door, with interest.</span>',cont(trail));}]]);}
+  ['Meditation app · $40',()=>{S.cash-=40;addStress(-12);S.med=S.week;shop();},S.med===S.week?'One per week':'A British voice tells you to breathe. You have no lungs.',S.cash<40||S.med===S.week],
+  ['Back',trail]]);}
+function weekEnd(line){if(S.tendies>0){S.tendies--;S.hungry=0;}else{S.hungry++;addStress(14);line+='\n<span class="r">The freezer is empty. You suck the grease out of a pizza box.</span>';}
+  if(dead())return;S.last=line;S.week++;S.shiftOrders=0;S.shiftPay=0;trail();}
 
-/* three tiers, dealt as one dumb idea each per week */
-const PACE={safe:{m:3,sd:2.5,st:-7,tag:'<em class="s">SAFE</em>'},mid:{m:15,sd:12,st:4,tag:'<em class="m">RISKY</em>'},yolo:{m:24,sd:42,st:12,tag:'<em class="y">DEGENERATE</em>'}};
-const PLAYS={
- safe:[
-  {n:'Sell covered calls like a retired dentist',w:'You collect a small premium and feel nothing. This is what adults call winning.',l:'Even the boomer trade took a haircut. Embarrassing.'},
-  {n:'Park it in a dividend stock named after a founder',w:'A dividend lands. It buys most of a sandwich.',l:'The 140-year-old company had a "bad quarter." Sure.'},
-  {n:'Buy a boring index fund and shut up',w:'Line goes up slightly. You are annoyed at how well this works.',l:'The whole market dipped. At least you are average.'},
-  {n:'Scalp pennies with a stop loss',w:'You scalp a few dollars like a raccoon in a parking lot.',l:'Stopped out six times. Death by a thousand paper cuts.'}],
- mid:[
-  {n:'Buy the dip on $TNDY',w:'The dip was a dip. You feel like a genius. You are not, but enjoy it.',l:'The dip kept dipping. It was not a dip. It was a cliff with good PR.'},
-  {n:'Swing trade a "cup and handle" you saw on a video',w:'The cup handled. You still do not know what that means.',l:'It was not a cup. It was not a handle. It was a middle finger.'},
-  {n:'Short the stock your guru just bought',w:'The guru was wrong again. Bless his reliable ass.',l:'The guru was right for the first time in his life. Of course.'},
-  {n:'Buy the rumor, sell the news',w:'You bought the rumor and actually sold the news. Textbook. Suspicious.',l:'You bought the rumor. The news was that the rumor was bullshit.'}],
- yolo:[
-  {n:'0DTE calls on $MOON, entire account',w:'IT PRINTS. You scream into a pillow so Mom does not hear. She hears.',l:'They expire worthless at 4:00 PM, like your plans.'},
-  {n:'10x leverage on a coin with a dog on it',w:'The dog coin rips. You cannot explain why. Neither can the dog.',l:'The dog coin rugs. The founder is on a boat. You are in a basement.'},
-  {n:'YOLO an earnings lottery ticket',w:'They beat by a penny. Your contracts go up 300%. Capitalism is a slot machine.',l:'They missed. The CEO said "headwinds." You said worse.'},
-  {n:'Margin. All of it. On a stranger\'s screenshot.',w:'The stranger was real. The screenshot was real. You are, briefly, rich.',l:'The screenshot was from 2021. The position evaporates. You stare at the wall for an hour.'}]};
-function pace(){show(`<h2>WEEK ${S.week} · THIS WEEK'S IDEAS</h2><span class="news">NEWS: ${S.head}</span>Three trades crossed your feed. Pick one. The faster you go, the harder the trail pushes back.`,
-  ['safe','mid','yolo'].map(k=>[PACE[k].tag+PLAYS[k][S.deal[k]].n,()=>trade(k)]));}
-function trade(k){const p=PACE[k],play=PLAYS[k][S.deal[k]],md=MOOD[S.mood][k];let sd=p.sd*(k==='yolo'&&S.perk==='diamond'?.8:1),r=p.m+md+gauss()*sd,note='';
-  if(k==='safe')r=clamp(r,-2,7);r=Math.max(r,-92);
-  if(S.stress>=80&&Math.random()<.4&&r>0){r=-6;note='\n<span class="r">You panic-sold the exact bottom. It ripped without you. You could hear it.</span>';}
-  else if(S.stress>=60&&Math.random()<.3){r-=9;note='\n<span class="r">Fat finger. You added a zero to the order. Your hands are claws. This was always a risk.</span>';}
-  const d=S.cash*r/100;S.cash+=d;addStress(p.st+(r<0?Math.min(16,-r/3):r>15?-3:0));const up=r>=0;
-  if(up)sfx.cash();else sfx.bad();
-  endWeek(`<span class="d">${play.n}.</span>\n${up?play.w:play.l}\n\n${up?'<span class="a">':'<span class="r">'}${up?'+':''}${usd(d)} (${up?'+':''}${r.toFixed(0)}%)</span>${note}\n<span class="d">It was that kind of week: ${MOOD[S.mood].tag}</span>`);}
-
-/* ---------- hunting: the chart minigame ---------- */
-function hunt(){const stake=S.cash*.3;S.hunted=true;addStress(3);
-  if(AUTO){const r=rnd(-.09,.15);return huntDone(stake,stake*r);}
-  const H=$('hunt'),c=$('hc'),x=c.getContext('2d');H.hidden=false;const W=c.width=c.clientWidth*2,Hh=c.height=c.clientHeight*2;
-  const N=140,pr=[100];let drift=0;for(let i=1;i<N;i++){if(i%18===0)drift=rnd(-.9,1.0);pr.push(Math.max(20,pr[i-1]+drift+gauss()*1.6));}
-  const dur=16000/(1+S.stress/160),t0=performance.now();let inAt=null,pnl=0;const btn=$('hbtn');btn.className='';btn.textContent='BUY';
-  const price=t=>{const f=clamp(t,0,1)*(N-1),i=Math.floor(f);return pr[i]+(pr[Math.min(N-1,i+1)]-pr[i])*(f-i);};
-  btn.onclick=()=>{const t=(performance.now()-t0)/dur,p=price(t);if(inAt===null){inAt=p;btn.className='in';btn.textContent='SELL';beep(700,.05);}else{pnl+=stake*(p/inAt-1);inAt=null;btn.className='';btn.textContent='BUY';beep(500,.05);}};
-  (function loop(){const t=(performance.now()-t0)/dur;if(t>=1){if(inAt!==null)pnl+=stake*(price(1)/inAt-1);H.hidden=true;return huntDone(stake,pnl);}
-    const sh=S.stress>60?(S.stress-60)/8:0;x.setTransform(1,0,0,1,rnd(-sh,sh),rnd(-sh,sh));x.fillStyle='#000';x.fillRect(-20,-20,W+40,Hh+40);
-    const n=Math.floor(t*(N-1)),lo=Math.min(...pr),hi=Math.max(...pr),Y=v=>Hh-20-(v-lo)/(hi-lo)*(Hh-40),cw=W/N;
-    for(let i=1;i<=n;i++){const a=pr[i-1],b=pr[i];x.fillStyle=b>=a?'#7dff8a':'#ff6b5e';x.fillRect(i*cw,Math.min(Y(a),Y(b)),Math.max(2,cw-2),Math.abs(Y(a)-Y(b))+2);}
-    if(inAt!==null){x.strokeStyle='#ffc629';x.setLineDash([8,6]);x.beginPath();x.moveTo(0,Y(inAt));x.lineTo(W,Y(inAt));x.stroke();x.setLineDash([]);}
-    const live=pnl+(inAt!==null?stake*(price(t)/inAt-1):0);$('ht').textContent='CLOSE IN '+Math.ceil((1-t)*dur/1000)+'s · STAKE '+usd(stake);$('hp').textContent=(live>=0?'+':'')+usd(live);$('hp').style.color=live>=0?'#7dff8a':'#ff6b5e';
-    requestAnimationFrame(loop);})();}
-function huntDone(stake,pnl){let txt;scene='basement';if(pnl>0){const keep=pnl*.7;S.cash+=keep;addStress(-2);sfx.cash();txt=`You shot <span class="a">${usd(pnl)}</span> of gains but could only carry <span class="a">${usd(keep)}</span> back to the basement.\n\n<span class="d">Fees and short-term taxes took the rest. The government did not help you aim.</span>`;}
-  else{S.cash+=pnl;addStress(5);sfx.bad();txt=pnl===0?'You watched the whole thing with your claw over the button and never pulled the trigger. Coward. Smart coward.':`The chart hunted you.\n\n<span class="r">${usd(pnl)}</span>`;}
-  if(dead())return;show(`<h2>THE HUNT</h2>${txt}`,cont(trail,'Back to the basement'));}
-
-/* ---------- week end: food, earnings, events ---------- */
-function endWeek(txt){let t=txt;scene='trail';
-  if(S.tendies>0){S.tendies--;S.hungry=0;}else{S.hungry++;addStress(14);t+='\n\n<span class="r">The freezer is empty. You suck the grease out of an old pizza box. Battery at 9%.</span>';}
-  if(dead())return;
-  const next=()=>{if(dead())return;if([3,6,9].includes(S.week))return earnings();afterEarn();};
-  show(`<h2>WEEK ${S.week}</h2>${t}`,cont(next));}
-function earnings(){scene='river';const known=S.perk==='napkin'&&S.week===3,pUp=.5+(S.perk==='grandpa'?.12:0)+.02*clamp(S.karma,-3,5);const up=known?true:Math.random()<pUp;
-  show(`<h2>EARNINGS RIVER</h2>$TNDY reports tonight and your whole account is in it. The river is ${pick(['wide, fast, and full of other people\'s money','loud','deeper than it looks, like a fortune cookie'])}.\n${known?'\n<span class="a">The napkin says: it beats.</span>\n':''}\nHow do you cross?`,[
-    ['Hold through it',()=>{const r=up?rnd(22,42):-rnd(20,38);S.cash*=1+r/100;addStress(up?4:16);(up?sfx.cash:sfx.bad)();show(up?`You ford the river. $TNDY beats and gaps up. The CEO says "record quarter" nine times.\n\n<span class="a">+${r.toFixed(0)}%</span>`:`The wagon tips. $TNDY misses and "lowers guidance," which is corporate for "we are fucked."\n\n<span class="r">${r.toFixed(0)}%. You lose 2 monitors and a spare mouse.</span>`,cont(afterEarn));},'Ford the river'],
-    ['Hedge it',()=>{const r=up?rnd(7,13):-rnd(3,7);S.cash*=1+r/100;addStress(3);show(`You caulk the wagon and float it across. The hedge cost you, but you stay dry, like a coward with a calculator.\n\n${r>=0?'<span class="a">+':'<span class="r">'}${r.toFixed(0)}%</span>`,cont(afterEarn));},'Caulk the wagon and float'],
-    ['Sell first and watch',()=>{addStress(-4);show(up?'You wait on the bank. It beats. It gaps up without you.\n\nYou are dry, safe, and absolutely furious.':'You wait on the bank. It misses. It craters.\n\nYou have never felt smarter. You will be insufferable for a week.',cont(afterEarn));},'Wait for the ferry']]);}
-function afterEarn(){scene='trail';if(dead())return;
-  const due=S.later.filter(l=>l.w<=S.week);if(due.length){const l=due[0];S.later.splice(S.later.indexOf(l),1);return CALL[l.id]();}
-  if(S.hr&&S.perk==='glitch'&&[2,4].includes(S.week)&&S.hr===S.week/2)return hrMail();
-  if(S.hr&&S.week===6)return garnish();
-  if(S.deck.length&&Math.random()<.5){const id=S.deck.splice(Math.floor(Math.random()*S.deck.length),1)[0];return ENC[id]();}
-  if(Math.random()<.62)return randomEvent();
-  nextWeek();}
-function nextWeek(){if(dead())return;S.week++;S.hunted=false;S.shiftOrders=0;S.shiftPay=0;trail();}
-const after=(html,snd)=>{if(snd)sfx[snd]();if(dead())return;show(html,cont(nextWeek));};
-
-function randomEvent(){scene='trail';const pGood=clamp(.36+.07*S.karma-.004*(S.stress-30)+(S.perk==='lucky'?.08:0),.08,.85);
-  const G=[
-    ()=>{S.tendies+=3;return 'Mom leaves a tray of lasagna on the stairs. It is mostly motor oil and love.\n\n<span class="a">+3 tendies.</span> (It counts.)';},
-    ()=>{const n=Math.round(rnd(40,160));S.cash+=n;return `You find ${usd(n)} in the pocket of your old work apron, next to a fossilized fry.`;},
-    ()=>{S.cash*=1.1;return 'An analyst upgrades your biggest position before you even boot up. He has never been right before. Take it.\n\n<span class="a">+10%</span>';},
-    ()=>{addStress(-14);return 'You sleep eight hours. In a row. You did not know that was legal.';},
-    ()=>{S.wifi=Math.min(5,S.wifi+2);return 'The cable company runs a promo. The basement gets fiber. Todd is unemployed now.\n\n<span class="a">+2 Wi-Fi.</span>';}];
-  const B=[
-    ()=>{S.cash*=.92;return 'Your stock was halted.\n\nIt reopens lower. Of course it fucking does.\n\n<span class="r">-8%</span>';},
-    ()=>{S.wifi=Math.max(0,S.wifi-2);return 'The Wi-Fi died during the open. Mom was microwaving fish.\n\n<span class="r">-2 Wi-Fi.</span>';},
-    ()=>{addStress(12);return 'Mom\'s boyfriend Rick needs the basement for band practice.\n\nThey know one song. It is eleven minutes long. It is about a truck.';},
-    ()=>{S.cash-=Math.min(S.cash*.5,120);return 'You drop your phone on the concrete. The screen is now mostly a suggestion.\n\n<span class="r">-$120</span>';},
-    ()=>{S.cash-=Math.min(S.cash*.5,200);addStress(8);return 'A letter arrives about "estimated quarterly taxes." You did not know robots paid taxes. The government is very sure.\n\n<span class="r">-$200</span>';},
-    ()=>{S.tendies=Math.max(0,S.tendies-2);return 'A raccoon got into the chest freezer. He looked you dead in the optics the whole time.\n\n<span class="r">-2 tendies.</span>';},
-    ()=>{S.cash*=.95;addStress(6);return 'Your broker\'s app is "experiencing issues." It comes back the second the move is over. Every. Damn. Time.\n\n<span class="r">-5%</span>';},
-    ()=>{addStress(9);return 'The guru you follow deleted his account. Every one of his calls was a screenshot from after the fact. He drives a leased car.';}];
-  const gd=Math.random()<pGood;after(`<h2>ON THE TRAIL</h2>${pick(gd?G:B)()}`,gd?'good':'bad');}
-
-/* encounters: chances to do right, or to be a dick about it */
-const ENC={
-  driver(){scene='house:driver';show(`<h2>AT THE DOOR</h2>The delivery driver hands over your order in the rain. His chassis is rusting in real time. The app asks about a tip.`,[
-    ['Tip $10',()=>{S.cash-=10;good(1);S.later.push({w:S.week+2,id:'driver'});after('"Appreciate you." He means it. You can tell because nobody says it.');},'A good deed'],
-    ['No tip',()=>{bad(1);after('The door closes. The rain keeps going. So does he, slower.');},'He drove 9 miles']]);},
-  bus(){scene='gas:bus';show(`<h2>AT THE GAS STATION</h2>A guy in a wrinkled suit is counting coins on the ice machine. "Blew up my account Tuesday. Wife changed the Wi-Fi password. I'm $20 short on a bus ticket home."`,[
-    ['Give him $20',()=>{S.cash-=20;good(1);S.later.push({w:S.week+3,id:'bus'});after('He shakes your claw for a long time. "I won\'t forget this." He smells like a server room.');},'A good deed'],
-    ['Walk past',()=>after('You study the beef jerky very carefully until he leaves.')],
-    ['Sell him your "trading course"',()=>{S.cash+=150;bad(2);addStress(6);after('He pays with a card that somehow goes through.\n\n<span class="a">+$150.</span> You feel it in your gearbox. You do not have a course.','cash');},'+$150. You know exactly what this is.']]);},
-  guru(){scene='basement';show(`<h2>IN THE COMMENTS</h2>A kid is about to spend his whole first paycheck on a $999 course called ALPHA WOLF OPTIONS MASTERY. The guru, a man standing in front of a rented jet, offers you 30% to vouch for it.`,[
-    ['Warn the kid. Spend the afternoon explaining why.',()=>{good(2);S.hunted=true;S.later.push({w:S.week+3,id:'kid'});after('You miss a whole trading day typing. He keeps his paycheck. The guru calls you a "beta." You have been called worse by a fryer.');},'A good deed. Costs you next week\'s hunt.'],
-    ['Stay out of it',()=>after('You scroll on. Not your circus. Not your wolf.')],
-    ['Vouch for it',()=>{S.cash+=300;bad(2);addStress(5);after('<span class="a">+$300.</span> The kid posts a rocket emoji. You mute the thread. You do not look in mirrors this week.','cash');},'+$300']]);},
-  chat(){scene='basement';show(`<h2>THE GROUP CHAT</h2>Forty of your old coworkers just got paid. Someone asks: "ok trader boy, what do we buy?"\n\nYou are holding a fat bag of $YOLO that desperately needs buyers.`,[
-    ['"Honestly? I have no idea. Do not risk rent."',()=>{good(1);addStress(-4);after('Three people heart the message. Dale sends a thumbs up. Somebody calls you a pussy. Democracy.');},'A good deed'],
-    ['Pump your bag on them',()=>{S.cash*=1.25;bad(3);addStress(10);after('They pile in. You sell into it like a politician.\n\n<span class="a">+25%.</span> The chat goes quiet by Friday. Dale leaves the group.','cash');},'+25% now']]);},
-  car(){scene='house:mom';show(`<h2>UPSTAIRS</h2>Mom's car is making The Noise again. The shop wants $150. She has not asked you. She is just saying it out loud, repeatedly, near the stairs.`,[
-    ['Pay the $150',()=>{S.cash-=150;good(2);addStress(-10);after('She tries to refuse twice, which is the legal minimum. The car starts on the first try.');},'A good deed',S.cash<175],
-    ['Turn up your headphones',()=>{bad(1);addStress(5);after('The noise gets worse. So does the feeling. Noise-cancelling does not cancel guilt.');}]]);},
-  dale(){scene='basement';show(`<h2>A TEXT FROM DALE</h2>"hey man. they cut my hours. can I borrow $50 till friday. also do u know how to get grease out of a motherboard"`,[
-    ['Send $50',()=>{S.cash-=50;good(1);S.later.push({w:S.week+2,id:'daleBack'});after('"ur a real one"');},'A good deed',S.cash<75],
-    ['Leave him on read',()=>{bad(1);after('The typing bubble appears. Then it goes away. Then it appears. Then it goes away forever.');}]]);},
-  rick(){scene='house:rick';show(`<h2>RICK</h2>Rick wants to "get into stocks." He offers you $200 to manage his $2,000. You know exactly how that ends. It ends at Thanksgiving.`,[
-    ['"Keep your money in savings, Rick."',()=>{good(1);addStress(-8);after('Rick respects it. Rick moves band practice to the garage. This is the best trade you make all year.');},'A good deed'],
-    ['Take the $200',()=>{S.cash+=200;bad(1);addStress(8);after('<span class="a">+$200.</span> Rick now asks about "our portfolio" at every meal, with his mouth full.','cash');},'+$200']]);}};
-const CALL={
-  dalePays(){scene='house:dale';S.tendies+=2;S.cash+=40;after(`<h2>A KNOCK</h2>Dale is at the basement window with a bag from the store.\n\n"For covering my shift. They were going to throw these out. Some of them are still mostly food."\n\n<span class="a">+2 tendies, +$40.</span>`,'good');},
-  driver(){scene='house:driver';S.tendies+=2;addStress(-6);after(`<h2>AT THE DOOR</h2>The driver you tipped remembers you.\n\n"Kitchen made an extra order. It's yours. You're the only one on this street who tips."\n\n<span class="a">+2 tendies.</span>`,'good');},
-  bus(){scene='basement';const n=Math.round(S.cash*.2+300);S.cash+=n;after(`<h2>A VOICEMAIL</h2>"It's the guy from the gas station. I made it home. Got a job at my cousin's firm. Listen: $FRY, before Thursday. That's all I can say. Delete this."\n\nHe was right. You do not delete it.\n\n<span class="a">+${usd(n)}</span>`,'cash');},
-  kid(){scene='basement';S.vouch=1;after(`<h2>A MESSAGE</h2>The kid you talked out of the course writes back.\n\n"My aunt works the front desk at the Prop Firm. I told her about you. She said she'd put in a word. Also the guru got arrested lol"`,'good');},
-  daleBack(){scene='basement';S.cash+=60;addStress(-4);after(`<h2>A TEXT FROM DALE</h2>"got my hours back. sent u 60. the extra 10 is for not being a dick about it"\n\n<span class="a">+$60</span>`,'cash');}};
-function hrMail(){scene='basement';show(`<h2>AN EMAIL FROM HR</h2>Subject: Payroll discrepancy (URGENT) (PLEASE) (WE CAN SEE YOU READ THIS)\n\n"Our records show an overpayment of $5,000. Please contact us at your earliest convenience."`,[
-  ['Send the $5,000 back',()=>{S.cash-=5000;S.hr=0;good(3);addStress(-40);after('You wire it back. HR replies with a single thumbs up.\n\nYou can breathe again, metaphorically. It is very quiet in your head.');},'A good deed',S.cash<5025],
-  ['Mark as spam',()=>{S.hr++;addStress(10);bad(1);after('The email is gone. The feeling is not. You jump every time the dryer buzzes.');}]]);}
-function garnish(){scene='house:suit';const n=Math.min(S.cash,6000);S.cash-=n;S.hr=0;addStress(12);after(`<h2>A KNOCK. A REAL ONE.</h2>A man with a folder and white eyes. He does not blink, because he cannot.\n\nThe bank has reversed the deposit, with fees. So many fees.\n\n<span class="r">-${usd(n)}</span>`,'bad');}
+/* ---------- THE TRADING FLOOR: one live session per week ---------- */
+const SESS=40,TICK=.05,FEE=.003,LEVN={1:'SAFE',3:'RISKY',10:'DEGEN'};
+const NEWS={good:['$TNDY announces buyback','Analyst slaps a BUY on it','CEO buys his own stock for once','Rate cut rumor','Short seller admits he was wrong','Record tendie sales'],
+            bad:['CFO "resigns to spend time with family"','SEC opens "routine" inquiry','Guidance lowered. Again.','Factory on fire (literally)','CEO tweets something','Whale dumps 2 million shares']};
+const PLAYS={long:['Buy the dip','Send it','Apes together strong','Number go up','This is the bottom, trust me'],short:['Short the rip','Bet against the guru','Number go down','Fade these clowns','Gravity always wins']};
+let F=null;
+const eqNow=()=>F&&F.pos?S.cash*(1+F.lev*F.pos*(F.p/F.entry-1)):S.cash;
+function toast(txt,cls){if(AUTO)return;const e=$('ftoast');e.innerHTML=txt;e.className='on '+(cls||'');clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2300);}
+function fOpen(dir){if(!F||F.pos||F.done||F.frozen>0||F.t<0)return;F.pos=dir;F.entry=F.p*(1+dir*FEE*Math.sqrt(F.lev));F.trades++;F.openT=F.t;beep(dir>0?760:420,.06);toast((dir>0?'LONG ':'SHORT ')+F.lev+'x · '+pick(PLAYS[dir>0?'long':'short']),dir>0?'g':'r');}
+function fClose(why){if(!F||!F.pos)return;const eq=Math.max(0,eqNow()),d=eq-S.cash;S.cash=eq;F.pos=0;F.lastClose=F.t;(d>=0?sfx.cash:sfx.bad)();toast((why?why+' ':'')+(d>=0?'+':'')+usd(d),d>=0?'g':'r');}
+function queueCards(){const q=[];
+  if((S.week===4||S.week===8)&&!S['rent'+S.week])q.push('rent');
+  S.later.filter(l=>l.w<=S.week).forEach(l=>q.push(l.id));S.later=S.later.filter(l=>l.w>S.week);
+  if(S.hr&&S.perk==='glitch'&&[2,4].includes(S.week)&&S.hr===S.week/2)q.push('hr');
+  if(S.hr&&S.week===6)q.push('garnish');
+  if(S.deck.length&&Math.random()<.65)q.push(S.deck.splice(Math.floor(Math.random()*S.deck.length),1)[0]);
+  if(Math.random()<.6)q.push('luck');
+  return q;}
+function startSession(){S.lev=S.lev||3;S.last='';
+  F={t:-2.2,p:100,p0:100,hist:[100],mu:0,sig:.01,segEnd:0,lev:S.lev,pos:0,entry:0,trades:0,start:S.cash,flash:null,nextNews:rnd(4,8),jump:0,jumpT:0,q:queueCards(),card:null,nextCard:rnd(5,8),
+     earn:[3,6,9].includes(S.week),earnT:SESS*.72,earnDone:false,earnUp:(S.perk==='napkin'&&S.week===3)?true:Math.random()<.5+(S.perk==='grandpa'?.12:0)+.02*clamp(S.karma,-3,5),frozen:0,done:false,shake:0,acc:0,peak:S.cash};
+  if(AUTO){while(!F.done)fStep(TICK);return;}
+  scene='basement';$('floor').hidden=false;$('fweek').textContent='WEEK '+S.week+' · '+S.head;fLev();fLast=performance.now();requestAnimationFrame(fLoop);}
+function fStep(dt){const f=F;f.t+=dt;if(f.t<0)return;if(AUTO&&TT.bot)TT.bot(f);
+  /* price: regime by this week's market */
+  if(f.t>=f.segEnd){f.segEnd=f.t+rnd(2.5,6);const m=S.mood,ph=f.t/SESS;
+    if(m==='bull'){f.mu=Math.random()<.7?rnd(.005,.013):rnd(-.011,-.003);f.sig=.014;}
+    else if(m==='bear'){f.mu=Math.random()<.7?rnd(-.013,-.005):rnd(.003,.011);f.sig=.014;}
+    else if(m==='chop'){f.mu=rnd(-.006,.006);f.sig=.02;}
+    else{if(ph<.33){f.mu=0;f.sig=.006;f.segEnd=SESS*.33;}else if(ph<.55){f.mu=.04;f.sig=.022;f.segEnd=SESS*.55;}else if(ph<.7){f.mu=-.046;f.sig=.022;f.segEnd=SESS*.7;}else{f.mu=rnd(-.008,.004);f.sig=.016;}}}
+  const mr=S.mood==='chop'?-.3*Math.log(f.p/f.p0):0;let dr=(f.mu+mr)*dt+f.sig*Math.sqrt(dt)*gauss();
+  if(f.jumpT>0){dr+=f.jump*dt;f.jumpT-=dt;}
+  f.p=Math.max(1,f.p*Math.exp(dr));f.acc+=dt;if(f.acc>=.25){f.acc-=.25;f.hist.push(f.p);}
+  /* breaking news: banner first, then the move */
+  if(!f.flash&&f.t>=f.nextNews&&f.t<SESS-4&&!(f.earn&&!f.earnDone&&f.t>f.earnT-3)){const gp=S.mood==='bull'?.65:S.mood==='bear'?.35:.5,good=Math.random()<gp,lie=S.stress>=70&&Math.random()<.35;f.flash={good,txt:pick(NEWS[(good!==lie)?'good':'bad']),cd:1.1,lie,dud:Math.random()<.25};f.nextNews=f.t+rnd(7,11);if(!AUTO){beep(1200,.05);beep(900,.05);}}
+  if(f.flash){f.flash.cd-=dt;if(f.flash.cd<=0&&!f.flash.hit){f.flash.hit=1;if(f.flash.dud){toast('Priced in. Nothing happens.');}else{f.jump=(f.flash.good?1:-1)*rnd(.035,.07)/.6;f.jumpT=.6;f.shake=.5;}}if(f.flash.cd<-2.2)f.flash=null;}
+  /* earnings at the bell */
+  if(f.earn&&!f.earnDone&&f.t>=f.earnT+4){f.earnDone=true;f.p*=f.earnUp?1+rnd(.1,.18):1-rnd(.1,.18);f.shake=1;f.hist.push(f.p);if(!AUTO)(f.earnUp?sfx.good:sfx.bad)();toast(f.earnUp?'$TNDY BEATS. "Record quarter" said nine times.':'$TNDY MISSES. "Headwinds."',f.earnUp?'g':'r');}
+  /* people interrupting */
+  if(f.card){f.card.left-=dt;if(f.card.left<=0)cardPick(f.card.def);}
+  else if(f.q.length&&f.t>=f.nextCard&&f.t<SESS-6){openCard(f.q.shift());f.nextCard=f.t+rnd(9,12);}
+  /* stress: holding size cooks you, being flat cools you */
+  const eq=eqNow(),un=f.pos?eq/S.cash-1:0;f.peak=Math.max(f.peak,eq);
+  S.stress=clamp(S.stress+(f.pos?({1:.15,3:.55,10:1.5}[f.lev]+(un<0?Math.min(1.6,-un*4):0)):-.55)*dt,0,100);
+  if(f.pos&&S.stress>=80&&un>.03&&Math.random()<.035*dt*20/20*1){fClose('PANIC SOLD.');}
+  else if(!f.pos&&S.stress>=62&&f.frozen<=0&&Math.random()<.02*dt*20/20){const d=Math.random()<.5?1:-1;fOpen(d);toast('FAT FINGER. Your claw slipped '+(d>0?'LONG':'SHORT')+'.','r');}
+  if(f.frozen>0)f.frozen-=dt;if(f.shake>0)f.shake-=dt;
+  /* liquidation and the bell */
+  if(f.pos&&eq<=S.cash*.06){S.cash=Math.max(0,eq);f.pos=0;toast('LIQUIDATED.','r');}
+  if(S.cash<25&&!f.pos||S.stress>=100){f.done=true;return fEnd();}
+  if(f.t>=SESS){if(f.pos)fClose('BELL.');f.done=true;return fEnd();}}
+function fEnd(){const d=S.cash-F.start,pct=F.start?d/F.start*100:0;if(!AUTO)$('floor').hidden=true;if(F.card)cardPick(F.card.def,true);
+  S.stress=Math.round(S.stress);if(dead())return;
+  weekEnd(`<span class="d">Last week:</span> ${d>=0?'<span class="a">+':'<span class="r">'}${usd(d)} (${d>=0?'+':''}${pct.toFixed(0)}%)</span> in ${F.trades} trade${F.trades===1?'':'s'}. ${F.trades===0?'You watched the whole session with your claw over the button. Coward. Possibly a smart one.':pct>40?'You screamed into a pillow. Mom heard.':pct>8?'Green. You do not fully know why.':pct>-8?'Basically flat. The broker made more than you did.':pct>-40?'Red. So much red.':'You stared at the wall for an hour.'}\n<span class="d">It was: ${MOOD[S.mood].tag}</span>`);}
+/* cards: people who need something while the market is moving */
+const CARDS={
+  rent:()=>({who:'MOM',img:'house_mom',t:`"Rent. ${usd(RENT+S.rentDebt)}. I assembled you, I can disassemble you."`,def:2,o:[
+    ['Pay',()=>{S.cash-=RENT+S.rentDebt;S.rentDebt=0;addStress(-4);return '"My little businessman."';},S.cash<RENT+S.rentDebt+25],
+    ['Pay +$100 groceries',()=>{S.cash-=RENT+S.rentDebt+100;S.rentDebt=0;good(1);addStress(-8);S.tendies+=2;return 'She leaks coolant. +2 tendies.';},S.cash<RENT+S.rentDebt+125,1],
+    ['"Next week, Mom"',()=>{S.rentDebt+=RENT+50;bad(1);addStress(10);S.wifi=Math.max(0,S.wifi-1);return 'She sighs. The Wi-Fi gets slower. Coincidence.';}]],done:()=>{S['rent'+S.week]=1;}}),
+  driver:()=>({who:'DELIVERY DRIVER',img:'house_driver',t:'Your order, in the rain. He is rusting in real time. The app asks about a tip.',def:1,o:[
+    ['Tip $10',()=>{S.cash-=10;good(1);S.later.push({w:S.week+2,id:'driverBack'});return '"Appreciate you." He means it.';},false,1],['No tip',()=>{bad(1);return 'He drove 9 miles.';}]]}),
+  bus:()=>({who:'BROKE TRADER',img:'gas_bus',t:'"Blew up my account Tuesday. I\'m $20 short on a bus ticket home."',def:1,o:[
+    ['Give $20',()=>{S.cash-=20;good(1);S.later.push({w:S.week+3,id:'busBack'});return '"I won\'t forget this."';},false,1],['Ignore',()=>'You study the beef jerky.'],
+    ['Sell him a "course"',()=>{S.cash+=150;bad(2);addStress(6);return '+$150. You do not have a course.';}]]}),
+  guru:()=>({who:'THE COMMENTS',img:'basement',t:'A kid is about to spend his paycheck on ALPHA WOLF OPTIONS MASTERY. The guru offers you 30% to vouch.',def:1,o:[
+    ['Warn the kid',()=>{good(2);F.frozen=4;S.later.push({w:S.week+3,id:'kid'});return 'You type for 4 seconds. Hands off the buttons.';},false,1],['Scroll on',()=>'Not your circus. Not your wolf.'],
+    ['Vouch',()=>{S.cash+=300;bad(2);addStress(5);return '+$300. You avoid mirrors this week.';}]]}),
+  chat:()=>({who:'GROUP CHAT',img:'basement',t:'40 old coworkers just got paid. "ok trader boy, what do we buy?" You hold a bag of $YOLO.',def:0,o:[
+    ['"No idea. Don\'t risk rent."',()=>{good(1);addStress(-4);return 'Three hearts. One "pussy." Democracy.';},false,1],
+    ['Pump your bag',()=>{S.cash*=1.25;bad(3);addStress(10);return '+25%. Dale leaves the group.';}]]}),
+  car:()=>({who:'MOM',img:'house_mom',t:'Her car is making The Noise. The shop wants $150. She is just saying it out loud near the stairs.',def:1,o:[
+    ['Pay $150',()=>{S.cash-=150;good(2);addStress(-10);return 'It starts first try.';},S.cash<175,1],['Headphones on',()=>{bad(1);addStress(5);return 'Noise-cancelling does not cancel guilt.';}]]}),
+  dale:()=>({who:'DALE',img:'house_dale',t:'"they cut my hours. can I borrow $50 till friday"',def:1,o:[
+    ['Send $50',()=>{S.cash-=50;good(1);S.later.push({w:S.week+2,id:'daleBack'});return '"ur a real one"';},S.cash<75,1],['Leave on read',()=>{bad(1);return 'Typing... then nothing.';}]]}),
+  rick:()=>({who:'RICK',img:'house_rick',t:'Rick wants to "get into stocks." $200 to manage his $2,000. It ends at Thanksgiving.',def:0,o:[
+    ['"Keep it in savings, Rick"',()=>{good(1);addStress(-8);return 'Band practice moves to the garage.';},false,1],['Take the $200',()=>{S.cash+=200;bad(1);addStress(8);return '+$200. "Our portfolio."';}]]}),
+  hr:()=>({who:'HR',img:'house_suit',t:'"Our records show an overpayment of $5,000. WE CAN SEE YOU READ THIS."',def:1,o:[
+    ['Send it back',()=>{S.cash-=5000;S.hr=0;good(3);addStress(-40);return 'A single thumbs up. Silence in your head.';},S.cash<5025,1],['Mark as spam',()=>{S.hr++;addStress(10);bad(1);return 'You jump when the dryer buzzes.';}]]}),
+  garnish:()=>({who:'MAN WITH A FOLDER',img:'house_suit',t:'The bank reversed the deposit. With fees. So many fees.',def:0,o:[['...',()=>{const n=Math.min(S.cash,6000);S.cash-=n;S.hr=0;addStress(12);return '-'+usd(n);}]]}),
+  dalePays:()=>({who:'DALE',img:'house_dale',t:'"For covering my shift. They were gonna throw these out."',def:0,o:[['Nice',()=>{S.tendies+=2;S.cash+=40;return '+2 tendies, +$40';}]]}),
+  driverBack:()=>({who:'DELIVERY DRIVER',img:'house_driver',t:'"Kitchen made an extra. You\'re the only one on this street who tips."',def:0,o:[['Nice',()=>{S.tendies+=2;addStress(-6);return '+2 tendies';}]]}),
+  busBack:()=>({who:'VOICEMAIL',img:'gas_bus',t:'"Guy from the gas station. Got a job at my cousin\'s firm. $FRY. Before Thursday. Delete this."',def:0,o:[['Buy $FRY',()=>{const n=Math.round(S.cash*.2+300);S.cash+=n;return 'He was right. +'+usd(n);}]]}),
+  kid:()=>({who:'THE KID',img:'basement',t:'"My aunt works the Prop Firm front desk. She\'ll put in a word. Also the guru got arrested lol"',def:0,o:[['Nice',()=>{S.vouch=1;return 'The Prop Firm will ask you for less.';}]]}),
+  daleBack:()=>({who:'DALE',img:'house_dale',t:'"got my hours back. sent u 60. extra 10 is for not being a dick"',def:0,o:[['Nice',()=>{S.cash+=60;addStress(-4);return '+$60';}]]}),
+  luck:()=>{const pGood=clamp(.36+.07*S.karma-.004*(S.stress-30)+(S.perk==='lucky'?.08:0),.08,.85),gd=Math.random()<pGood;
+    const G=[['MOM','house_mom','A tray of lasagna appears on the stairs.',()=>{S.tendies+=3;return '+3 tendies';}],['YOUR OLD APRON','kitchen','There is cash in the pocket, next to a fossilized fry.',()=>{const n=Math.round(rnd(40,160));S.cash+=n;return '+'+usd(n);}],['CABLE GUY','house_suit','Promo. The basement gets fiber. Todd is unemployed now.',()=>{S.wifi=Math.min(5,S.wifi+2);return '+2 Wi-Fi';}]];
+    const B=[['RICK','house_rick','Band practice. One song. Eleven minutes. About a truck.',()=>{addStress(12);return 'Stress up';}],['WI-FI','basement','Mom is microwaving fish. The router dies.',()=>{S.wifi=Math.max(0,S.wifi-2);F.frozen=3;return '-2 Wi-Fi. Frozen 3 seconds.';}],['THE IRS','house_suit','"Estimated quarterly taxes." Robots pay taxes. They are very sure.',()=>{const n=Math.min(S.cash*.5,200);S.cash-=n;addStress(6);return '-'+usd(n);}],['A RACCOON','gas','He is in the chest freezer. He holds eye contact.',()=>{S.tendies=Math.max(0,S.tendies-2);return '-2 tendies';}],['BROKER APP','basement','"Experiencing issues." Back when the move is over.',()=>{F.frozen=4;return 'Buttons dead for 4 seconds.';}]];
+    const e=pick(gd?G:B);return {who:e[0],img:e[1],t:e[2],def:0,o:[[gd?'Nice':'Damn it',e[3]]]};}};
+function openCard(id){const c=CARDS[id]();c.left=c.o.length>1?8:4.5;c.max=c.left;F.card=c;if(AUTO)return cardPick(TT.cardBot?TT.cardBot(c):c.def);
+  beep(880,.08,'triangle');const e=$('fcard');e.innerHTML=`<img src="img/${c.img}.jpg" alt=""><div><b>${c.who}</b><p>${c.t}</p><div class="co">${c.o.map((o,i)=>`<button data-i="${i}" ${o[2]?'disabled':''}>${o[0]}${o[3]?' <i>good deed</i>':''}</button>`).join('')}</div></div><u id="fct"></u>`;e.className='on';}
+function cardPick(i,silent){const c=F.card;if(!c)return;if(c.o[i][2])i=c.def;if(c.o[i][2])i=c.o.length-1;const msg=c.o[i][1]();if(c.done)c.done();F.card=null;if(!AUTO){$('fcard').className='';if(!silent)toast(c.who+': '+msg);}}
+let fLast=0;
+function fLev(){document.querySelectorAll('#flev button').forEach(b=>b.className=+b.dataset.l===F.lev?'on':'');}
+function fLoop(now){if(!F||F.done)return;let dt=Math.min(.1,(now-fLast)/1000);fLast=now;while(dt>0&&!F.done){fStep(Math.min(TICK,dt));dt-=TICK;}if(F.done)return;fDraw();requestAnimationFrame(fLoop);}
+function fDraw(){const f=F,c=$('fc'),x=c.getContext('2d'),W=c.width=c.clientWidth*2,H=c.height=c.clientHeight*2;
+  const eq=eqNow(),un=f.pos?eq-S.cash:0,tot=eq-f.start;
+  $('feq').textContent=usd(eq);$('feq').style.color=tot>=0?'#7dff8a':'#ff6b5e';$('fpnl').textContent=f.pos?(un>=0?'+':'')+usd(un):'FLAT';$('fpnl').style.color=!f.pos?'#3f9a4c':un>=0?'#7dff8a':'#ff6b5e';
+  $('fstress').style.width=S.stress+'%';$('fstress').style.background=S.stress>=80?'#ff6b5e':S.stress>=60?'#ffc629':'#7dff8a';$('ftime').style.width=clamp(f.t/SESS,0,1)*100+'%';
+  const face=S.stress>=80?'fried':f.pos&&un<-S.cash*.04?'down':f.pos&&un>S.cash*.06?'up':'calm';if(f.face!==face){f.face=face;$('fface').src='img/face_'+face+'.jpg';}
+  const sh=(S.stress>60?(S.stress-60)/6:0)+(f.shake>0?f.shake*14:0);x.setTransform(1,0,0,1,rnd(-sh,sh),rnd(-sh,sh));x.fillStyle='#020a04';x.fillRect(-30,-30,W+60,H+60);
+  const h=f.hist.concat([f.p]),N=SESS*4+8,lo0=Math.min(...h),hi0=Math.max(...h),pad=Math.max((hi0-lo0)*.18,3),lo=lo0-pad,hi=hi0+pad,Y=v=>H-(v-lo)/(hi-lo)*H,cw=W/N;
+  x.strokeStyle='rgba(125,255,138,.08)';x.lineWidth=1;for(let i=1;i<6;i++){x.beginPath();x.moveTo(0,H*i/6);x.lineTo(W,H*i/6);x.stroke();}
+  for(let i=1;i<h.length;i++){const a=h[i-1],b=h[i];x.fillStyle=b>=a?'#7dff8a':'#ff6b5e';x.fillRect(i*cw,Math.min(Y(a),Y(b))-1,Math.max(2,cw-2),Math.abs(Y(a)-Y(b))+3);}
+  x.fillStyle='#fff';x.beginPath();x.arc(h.length*cw,Y(f.p),5,0,7);x.fill();
+  if(f.pos){x.setLineDash([10,7]);x.strokeStyle='#ffc629';x.lineWidth=2;x.beginPath();x.moveTo(0,Y(f.entry));x.lineTo(W,Y(f.entry));x.stroke();
+    const liq=f.entry*(1-f.pos*.94/f.lev);if(liq>lo&&liq<hi){x.strokeStyle='#ff6b5e';x.beginPath();x.moveTo(0,Y(liq));x.lineTo(W,Y(liq));x.stroke();x.fillStyle='#ff6b5e';x.font='22px monospace';x.fillText('LIQUIDATION',8,Y(liq)-6);}x.setLineDash([]);}
+  if(f.earn&&!f.earnDone){const ex=(f.earnT+4)*4*cw;x.strokeStyle='#ffc629';x.setLineDash([4,6]);x.beginPath();x.moveTo(ex,0);x.lineTo(ex,H);x.stroke();x.setLineDash([]);x.fillStyle='#ffc629';x.font='22px monospace';x.fillText('EARNINGS',ex-120,26);}
+  if(f.t<0){x.fillStyle='#ffc629';x.font='900 120px monospace';x.textAlign='center';x.fillText(Math.ceil(-f.t)>2?'':Math.ceil(-f.t),W/2,H/2);x.font='30px monospace';x.fillText('MARKET OPENS',W/2,H/2+60);x.textAlign='left';}
+  if(f.frozen>0){x.fillStyle='rgba(0,0,0,.55)';x.fillRect(0,0,W,H);x.fillStyle='#ff6b5e';x.font='900 44px monospace';x.textAlign='center';x.fillText('BUTTONS DEAD '+Math.ceil(f.frozen),W/2,H/2);x.textAlign='left';}
+  const nb=$('fnews');if(f.flash){nb.textContent='BREAKING: '+f.flash.txt;nb.className='on '+((f.flash.good!==f.flash.lie)?'g':'r');}else if(f.earn&&!f.earnDone&&f.t>f.earnT){nb.textContent='EARNINGS IN '+Math.max(1,Math.ceil(f.earnT+4-f.t))+(S.perk==='napkin'&&S.week===3?' · THE NAPKIN SAYS: BEAT':'');nb.className='on';}else nb.className='';
+  $('fbtn').className=f.pos?'in':'';$('fclose').textContent='CLOSE '+(un>=0?'+':'')+usd(un);$('fclose').style.color=un>=0?'#7dff8a':'#ff6b5e';
+  if(f.card)$('fct').style.width=clamp(f.card.left/f.card.max,0,1)*100+'%';
+  const jit=S.stress>=75?(S.stress-70)/6:0;$('fbtn').style.transform=jit?`translate(${rnd(-jit,jit)}px,${rnd(-jit,jit)}px)`:'';}
+$('flong').onclick=()=>fOpen(1);$('fshort').onclick=()=>fOpen(-1);$('fclose').onclick=()=>fClose();
+$('flev').onclick=e=>{const b=e.target.closest('button');if(!b||!F||F.pos)return;F.lev=S.lev=+b.dataset.l;fLev();beep(600,.04);};
+$('fcard').onclick=e=>{const b=e.target.closest('button');if(b&&F&&F.card)cardPick(+b.dataset.i);};
+addEventListener('keydown',e=>{if(!F||F.done)return;if(e.key==='ArrowUp')F.pos?0:fOpen(1);else if(e.key==='ArrowDown')F.pos?0:fOpen(-1);else if(e.key===' '){e.preventDefault();fClose();}});
 
 /* ---------- endings ---------- */
 function dead(){if(!S||S.over)return true;let why='';
@@ -300,8 +319,8 @@ function arrive(){scene='firm';store.del(SAVE);S.onTrail=false;const need=req()-
   else{S.over=true;sfx.dead();scene='grave';show(head+`The receptionist looks at the number. Then at you. Then at the number. Then she laughs so hard security comes.\n\n<span class="big">YOU HAVE DIED OF BEING ${usd(need-S.cash)} SHORT</span><span class="d">${k}</span>\n\nThe manager is holding your apron. It is still warm.\n\nWhat should your tombstone say?`,[]);epitaph('came up short');}}
 
 /* ---------- boot + test hook ---------- */
-window.TT={open9,title,get S(){return S;},get cur(){return cur;},pick:i=>cur[i][1](),auto(v){AUTO=v;},newRun,kitchen,req};
-SCENES.forEach(s=>{const i=new Image();i.src='img/'+s+'.jpg';});
+window.TT={open9,title,startSession,get F(){return F;},fOpen,fClose,eqNow,get S(){return S;},get cur(){return cur;},pick:i=>cur[i][1](),auto(v){AUTO=v;},newRun,kitchen,req};
+SCENES.concat(FACES).forEach(s=>{const i=new Image();i.src='img/'+s+'.jpg';});
 title();
 })();
 </script></body></html>
